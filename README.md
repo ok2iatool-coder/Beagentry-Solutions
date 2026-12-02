@@ -23,7 +23,7 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
   500, botones en pildora y sin sombras. Los labs (`vela/`, `motor/`,
   `turbofan/`, etc.) y Beagentry OS siguen con la paleta anterior.
 - `captacion/` — prospecto → gancho verificado → demo → llamada. Ver su README.
-- `docs/` — TODO lo publico. Es lo que sirve GitHub Pages (repo `ok2iatool-coder/Beagentry-Solutions`, Settings > Pages > main, carpeta /docs) y lo que se sube tal cual a `public_html` en Hostinger. Dentro: `index.html` + `logo.png` (la web de la agencia, correo ok2iatool@gmail.com), `vela/` (producto ficticio, agente de WhatsApp) y `shadow-blade/` (copia estatica de `../shinobi-scroll`: tres modelos 3D con scroll; si cambia el original, volver a copiar index.html, main.js, assets/ y vendor/), `motor/` (el Le Rhone 9C de `escuela/obras/lerhone9c` con despiece animado; three.js propio en `motor/vendor/`) y `nova-engine/` (el editor 3D compilado, ver abajo), mas `legal/` (aviso legal, privacidad y cookies) y `fuentes/` (las tipografias, servidas desde aqui y no desde Google).
+- `docs/` — TODO lo publico. Es lo que sirve Hostinger en beagentry.com (via la rama `hostinger`, ver Alojamiento abajo; repo `ok2iatool-coder/Beagentry-Solutions`). Dentro: `index.html` + `logo.png` (la web de la agencia, correo ok2iatool@gmail.com), `vela/` (producto ficticio, agente de WhatsApp) y `shadow-blade/` (copia estatica de `../shinobi-scroll`: tres modelos 3D con scroll; si cambia el original, volver a copiar index.html, main.js, assets/ y vendor/), `motor/` (el Le Rhone 9C de `escuela/obras/lerhone9c` con despiece animado; three.js propio en `motor/vendor/`) y `nova-engine/` (el editor 3D compilado, ver abajo), mas `legal/` (aviso legal, privacidad y cookies) y `fuentes/` (las tipografias, servidas desde aqui y no desde Google).
 - La galeria "Avances" de la web se rellena en la lista `AVANCES` al principio del script de `docs/index.html`; los enlaces son relativos para que valgan en localhost, Pages y Hostinger.
 - **Legal, y por que la web NO tiene precios.** La portada tenia tres
   escalones (200 / 350 / 600), un embudo de pago con Bizum y un
@@ -246,34 +246,44 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
   Trampa ya resuelta: el exportador de glTF deja el origen de las 103 piezas en
   el mismo punto, asi que el despiece se calcula con el centro de la caja de
   cada pieza, no con `matrix_world.translation`.
-- `.github/workflows/hostinger.yml` — **GitHub sube a Hostinger solo.** Cada vez
-  que cambia algo de `docs/` en `main`, este flujo hace un espejo por FTP en
-  `public_html` con `lftp` (`--delete`, asi no quedan restos de versiones
-  viejas). Necesita tres secretos en el repositorio, una sola vez:
-  Settings > Secrets and variables > Actions > New repository secret, con
-  `FTP_HOST`, `FTP_USER` y `FTP_PASS` (hPanel > Archivos > Cuentas FTP), y
-  opcionalmente `FTP_DIR` si la web no cuelga de `/public_html`. Sin ellos el
-  flujo se para en el primer paso con un mensaje claro, no sube nada a medias.
-  Tambien se puede lanzar a mano desde la pestana Actions.
+- **Alojamiento: Hostinger, desplegado desde Git (2026-12-02).** beagentry.com
+  lo sirve Hostinger (plan Business, sitio beagentry.com, LiteSpeed). DNS en
+  Hostinger: `A @ 92.113.18.142` y `CNAME www beagentry.com` (TTL 300). Antes
+  apuntaban a GitHub Pages (185.199.108-111.153 y `ok2iatool-coder.github.io`);
+  para volver atras basta con restaurar esos valores y `docs/CNAME`.
+  - La rama **`hostinger`** del repo es `docs/` como raiz, GENERADA con
+    `git subtree split --prefix docs` y empujada a la fuerza: no se toca a mano.
+    En hPanel > Sitios web > beagentry.com > GIT esta conectada con
+    implementacion automatica: cada push a esa rama se despliega en
+    `public_html` en ~1 min. No hay claves ni contrasena FTP en ningun sitio.
+  - Ojo: el primer despliegue NO salio con "Redistribuir" (solo guarda la
+    configuracion); lo disparo un push a la rama.
+  - NO usar la IP `2.57.91.91` que sugiere Hostinger al editar el registro A:
+    es su CDN y servia la web antigua en cache. La del servidor es la
+    `92.113.18.142` (la misma del FTP).
+  - `.github/workflows/hostinger.yml` (espejo por FTP) queda como plan B y solo
+    se lanza a mano. Tiene `FTP_HOST` y `FTP_USER` en los secretos; `FTP_PASS`
+    no esta puesto.
+  - GitHub Pages sigue sirviendo `docs/` en `ok2iatool-coder.github.io/Beagentry-Solutions/`,
+    ya sin dominio propio. Los `canonical` apuntan a beagentry.com.
 - `publicar.mjs` — **la forma de actualizar la web. Sin zips.** Un comando:
 
       node beagentry/publicar.mjs "que has cambiado"
 
-  Hace commit, push y GitHub Pages se actualiza solo en ~1 min. Si existe
-  `ftp.json` (copiar de `ftp.ejemplo.json`, no se sube al repo), ademas manda a
-  Hostinger por FTP **solo los ficheros que cambiaron**, comparando huellas en
-  `.ftp-estado.json`. Sin `ftp.json` ese paso se salta. Banderas: `--solo-git`,
-  `--solo-ftp`, `--todo` (reenviar todo por FTP).
+  Revisa lo legal, hace commit y push de main y regenera la rama `hostinger`;
+  Hostinger la despliega solo en ~1 min. `--solo-hostinger` solo regenera la
+  rama (si se hizo el commit a mano). OJO: hace `git add -A`, asi que se lleva
+  tambien lo que haya sin seguimiento (`presentacion/`, `redes/`...).
 
-  El FTP de aqui es el plan B, para subir desde tu equipo sin pasar por GitHub.
-  Lo normal es dejarlo sin `ftp.json` y que suba el flujo de Actions.
+  Plan B por FTP: si existe `ftp.json` (copiar de `ftp.ejemplo.json`, no se sube
+  al repo), ademas manda **solo los ficheros que cambiaron**, comparando huellas
+  en `.ftp-estado.json`. Banderas: `--solo-git`, `--solo-ftp`, `--todo`.
 
 ## El ciclo, de principio a fin
 
 1. Editas lo que sea en `docs/`.
 2. `node beagentry/publicar.mjs "que has cambiado"`.
-3. GitHub Pages se actualiza en ~1 min y el flujo de Actions copia lo mismo a
-   Hostinger. Las dos webs quedan iguales. Ningun zip de por medio.
+3. Hostinger despliega la rama `hostinger` en ~1 min. Ningun zip de por medio.
 
 Pendiente: en `generar.mjs` falta `ctx.jsonld = jsonLd(b, ctx)` antes de renderizar (el bloque JSON-LD sale vacio). Y el video vertical para Instagram no esta hecho.
 

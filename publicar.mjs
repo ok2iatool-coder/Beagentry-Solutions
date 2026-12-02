@@ -5,6 +5,7 @@
 //   node beagentry/publicar.mjs --solo-ftp           no toca git, solo sube a Hostinger
 //   node beagentry/publicar.mjs --solo-git           no sube por FTP
 //   node beagentry/publicar.mjs --todo               reenvia por FTP todo, no solo lo cambiado
+//   node beagentry/publicar.mjs --solo-hostinger     solo regenera la rama hostinger (Hostinger se despliega solo)
 //   node beagentry/publicar.mjs --revisar-legal      SOLO revisa lo legal y sale, no publica
 //   node beagentry/publicar.mjs --sin-revisar-legal  publica saltandose esa revision
 //
@@ -12,14 +13,15 @@
 // si alguna pagina vuelve a anunciar tarifas sin que exista aviso legal, se
 // niega a publicar (anunciar precios obliga a publicar NIF y domicilio).
 //
-// Despues hace dos cosas:
-//   1. git add + commit + push  ->  GitHub Pages se actualiza solo en ~1 min.
-//   2. Si existe ftp.json, sube a Hostinger SOLO los ficheros de docs/ que
-//      cambiaron desde la ultima vez (huella sha1 en .ftp-estado.json).
-//
-// Para el FTP, copia ftp.ejemplo.json a ftp.json y rellena los datos que da
-// Hostinger en hPanel > Archivos > Cuentas FTP. ftp.json NO se sube al repo.
-// Si no existe ftp.json, el paso 2 se salta sin quejarse: con GitHub Pages basta.
+// Despues hace tres cosas:
+//   1. git add + commit + push de main.
+//   2. Regenera la rama `hostinger` (docs/ como raiz, con `git subtree split`)
+//      y la empuja. Desde el 2026-12-02 beagentry.com lo sirve Hostinger, que
+//      tiene esa rama conectada en hPanel > Sitios web > beagentry.com > GIT con
+//      despliegue automatico: en ~1 min la web esta fuera. Sin claves.
+//   3. Plan B: si existe ftp.json, sube a Hostinger por FTP SOLO los ficheros
+//      de docs/ que cambiaron (huella sha1 en .ftp-estado.json). Normalmente
+//      no hace falta; sin ftp.json este paso se salta sin quejarse.
 
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -33,12 +35,13 @@ const AQUI = fileURLToPath(new URL('.', import.meta.url)).replace(/[/\\]*$/, sep
 const DOCS = join(AQUI, 'docs');
 const CONF_FTP = join(AQUI, 'ftp.json');
 const ESTADO = join(AQUI, '.ftp-estado.json');
-const PAGES = 'https://ok2iatool-coder.github.io/Beagentry-Solutions/';
+const WEB = 'https://beagentry.com/';
 
 const args = process.argv.slice(2);
 const soloFtp = args.includes('--solo-ftp');
 const soloGit = args.includes('--solo-git');
 const todo = args.includes('--todo');
+const soloHostinger = args.includes('--solo-hostinger');
 const mensaje = args.filter((a) => !a.startsWith('--'))[0] || 'cambios en la web';
 
 const log = (...a) => console.log(...a);
@@ -70,8 +73,21 @@ function publicarGit() {
   log('git: subiendo...');
   const p = git('push', 'origin', 'main');
   if (p.code !== 0) { err('git: fallo el push\n' + p.salida); process.exit(1); }
-  log(`git: hecho. GitHub Pages tarda ~1 min -> ${PAGES}`);
+  log('git: hecho.');
   return true;
+}
+
+// La rama `hostinger` es GENERADA: es docs/ como raiz y se reescribe entera
+// (push forzado). No se toca a mano. Hostinger la despliega en public_html.
+function publicarHostinger() {
+  const s = git('subtree', 'split', '--prefix', 'docs');
+  const sha = s.salida.trim().split('\n').pop().trim();
+  if (s.code !== 0 || !/^[0-9a-f]{40}$/.test(sha)) { err('hostinger: fallo el subtree split\n' + s.salida); process.exit(1); }
+  const remoto = git('ls-remote', 'origin', 'refs/heads/hostinger').salida.split(/\s/)[0];
+  if (remoto === sha) { log('hostinger: la rama ya esta al dia'); return; }
+  const p = git('push', '--force', 'origin', `${sha}:refs/heads/hostinger`);
+  if (p.code !== 0) { err('hostinger: fallo el push\n' + p.salida); process.exit(1); }
+  log(`hostinger: rama actualizada (${sha.slice(0, 7)}). Hostinger la despliega en ~1 min -> ${WEB}`);
 }
 
 // ------------------------------------------------------------ ficheros de docs/
@@ -209,7 +225,7 @@ function clienteFtp(cfg) {
 
 async function publicarFtp() {
   if (!existsSync(CONF_FTP)) {
-    log('ftp: no hay ftp.json, me lo salto (GitHub Pages ya esta publicado)');
+    log('ftp: no hay ftp.json, me lo salto (la rama hostinger ya se despliega sola)');
     return;
   }
   const cfg = JSON.parse(readFileSync(CONF_FTP, 'utf8'));
@@ -250,7 +266,7 @@ async function publicarFtp() {
   } catch (e) {
     await c.cerrar();
     err('ftp: ' + e.message);
-    err('     (lo de GitHub Pages si se ha publicado; revisa ftp.json y repite con --solo-ftp)');
+    err('     (la rama hostinger si se ha publicado; revisa ftp.json y repite con --solo-ftp)');
     process.exit(1);
   }
 }
@@ -345,6 +361,7 @@ if (!existsSync(DOCS)) { err('no encuentro docs/'); process.exit(1); }
 if (args.includes('--revisar-legal')) { revisarLegal(); process.exit(0); }
 
 if (!args.includes('--sin-revisar-legal')) revisarLegal();
-if (!soloFtp) publicarGit();
+if (soloHostinger) { publicarHostinger(); log('listo.'); process.exit(0); }
+if (!soloFtp) { publicarGit(); publicarHostinger(); }
 if (!soloGit) await publicarFtp();
 log('listo.');
