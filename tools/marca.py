@@ -3,15 +3,15 @@
 #     python beagentry/tools/marca.py
 #
 # El isotipo es una "b" minuscula hecha de dos piezas -un fuste y un cuenco- y
-# un punto naranja arriba a la derecha: la senal. Se lee como la inicial y como
+# un punto arriba a la derecha: la senal (desde 2026-12-02, del mismo color que la letra). Se lee como la inicial y como
 # "algo encendido que avisa", que es lo que hace un agente. Todo sale de la
 # geometria de abajo (rejilla de 64): el SVG de la web, el PNG para quien no
 # lee SVG, el favicon, el icono de iPhone y la imagen de compartir. Si se toca
 # una cota, se regenera todo y nada se desincroniza.
 #
-# Paleta (la misma en beagentry.com, en Beagentry OS y en las demos):
-#   tinta  #14161B   papel  #F6F4EF   senal  #FF5A1F
-#   gris   #6B6F76   linea  #E3DFD6   bien   #1F9D55
+# Paleta: blanco y negro (2026-12-02). Antes llevaba la senal naranja #FF5A1F
+# sobre papel crema #F6F4EF; se quito al pasar la web a minimalista.
+#   tinta  #0A0A0A   papel  #FFFFFF   gris  #8C8C8C   linea  #EAEAEA
 
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -21,16 +21,17 @@ DOCS = AQUI.parent / 'docs'
 MARCA = DOCS / 'marca'
 MARCA.mkdir(exist_ok=True)
 
-TINTA, PAPEL, SENAL, GRIS = '#14161B', '#F6F4EF', '#FF5A1F', '#6B6F76'
+TINTA, PAPEL, GRIS, LINEA = '#0A0A0A', '#FFFFFF', '#8C8C8C', '#EAEAEA'
 
 # --- geometria, rejilla de 64 ---------------------------------------------
-TESELA = dict(x=0, y=0, lado=64, radio=15)
+TESELA = dict(x=0, y=0, lado=64, radio=18)
 FUSTE = dict(x=15, y=12, ancho=9, alto=40)           # x 15-24, y 12-52
 CUENCO = dict(cx=34.5, cy=37.5, r=14.5, hueco=6.5)    # x 20-49, y 23-52
 PUNTO = dict(cx=47.5, cy=15.5, r=5.5)
 
 
-def svg_isotipo(fondo=TINTA, letra=PAPEL, punto=SENAL, tesela=True):
+def svg_isotipo(fondo=TINTA, letra=PAPEL, punto=None, tesela=True):
+    punto = punto or letra
     f, c, p = FUSTE, CUENCO, PUNTO
     r = f['ancho'] / 2
     # Fuste y pie en UN trazado que se mete 1 unidad dentro del anillo: si las
@@ -49,8 +50,9 @@ def svg_isotipo(fondo=TINTA, letra=PAPEL, punto=SENAL, tesela=True):
                         f'<circle cx="{p["cx"]}" cy="{p["cy"]}" r="{p["r"]}" fill="{punto}"/></svg>')
 
 
-def pinta_isotipo(lado, fondo=TINTA, letra=PAPEL, punto=SENAL, tesela=True, ss=8):
+def pinta_isotipo(lado, fondo=TINTA, letra=PAPEL, punto=None, tesela=True, ss=8):
     """El mismo dibujo en PIL, supermuestreado para que los bordes salgan limpios."""
+    punto = punto or letra
     k = lado * ss / 64
     img = Image.new('RGBA', (lado * ss, lado * ss), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -75,20 +77,40 @@ def og():
     W, H = 1200, 630
     img = Image.new('RGB', (W, H), PAPEL)
     d = ImageDraw.Draw(img)
-    negrita = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 76)
-    texto = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 34)
-    peq = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 24)
-    img.paste(pinta_isotipo(120), (80, 80), pinta_isotipo(120))
-    d.text((222, 108), 'Beagentry', font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 54), fill=TINTA)
-    d.text((80, 270), 'Webs y automatizaciones', font=negrita, fill=TINTA)
-    d.text((80, 356), 'para negocios de verdad.', font=negrita, fill=TINTA)
-    d.text((80, 470), 'Ves tu web hecha antes de pagar nada. Lista en 48 horas.', font=texto, fill=GRIS)
-    d.rectangle((0, H - 14, W, H), fill=SENAL)
-    d.text((W - 80, 560), 'beagentry.com', font=peq, fill=TINTA, anchor='rs')
+    # Como la web: titular en semibold (no negrita), texto ligero y una sola
+    # linea fina de 1 px. Sin franja de color.
+    titular = ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 74)
+    texto = ImageFont.truetype('C:/Windows/Fonts/segoeuil.ttf', 32)
+    peq = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 22)
+    logo = pinta_isotipo(96)
+    img.paste(logo, (80, 80), logo)
+    d.text((196, 101), 'Beagentry', font=ImageFont.truetype('C:/Windows/Fonts/seguisb.ttf', 44), fill=TINTA)
+    d.text((80, 262), 'Webs y automatizaciones', font=titular, fill=TINTA)
+    d.text((80, 346), 'para negocios de verdad.', font=titular, fill=GRIS)
+    d.text((80, 462), 'Ves tu web hecha antes de pagar nada. Lista en 48 horas.', font=texto, fill=TINTA)
+    d.line((80, 540, W - 80, 540), fill=LINEA, width=1)
+    d.text((80, 580), 'WEBS · AUTOMATIZACIONES · LABS', font=peq, fill=GRIS, anchor='ls')
+    d.text((W - 80, 580), 'beagentry.com', font=peq, fill=TINTA, anchor='rs')
     img.save(DOCS / 'og.png', optimize=True)
 
 
+def perfil(lado=1080):
+    """Foto de perfil para redes. Instagram la recorta en CIRCULO: con la tesela
+    redondeada dentro quedaban cuatro esquinas de papel; aqui el fondo es la
+    tinta entera y la 'b' va centrada por su caja (fuste x15, punto y10..y52)."""
+    img = Image.new('RGB', (lado, lado), TINTA)
+    L = round(lado * 0.80)                      # 64 unidades = L px
+    marca = pinta_isotipo(L, tesela=False, letra=PAPEL)
+    cx, cy = (15 + 53) / 2, (10 + 52) / 2       # centro de la caja de la b + punto
+    x0, y0 = round(lado / 2 - cx * L / 64), round(lado / 2 - cy * L / 64)
+    img.paste(marca, (x0, y0), marca)
+    REDES = AQUI.parent / 'redes'
+    REDES.mkdir(exist_ok=True)
+    img.save(REDES / 'perfil.png', optimize=True)
+
+
 if __name__ == '__main__':
+    perfil()
     (MARCA / 'isotipo.svg').write_text(svg_isotipo(), encoding='utf-8')
     (MARCA / 'isotipo-papel.svg').write_text(svg_isotipo(fondo=PAPEL, letra=TINTA), encoding='utf-8')
     (MARCA / 'isotipo-solo.svg').write_text(svg_isotipo(tesela=False, letra=TINTA), encoding='utf-8')

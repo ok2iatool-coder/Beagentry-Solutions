@@ -17,6 +17,11 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
   comercial clara (con modo oscuro), SIN precios: la decisión legal de abajo
   sigue en pie. Lo anterior está en `archivo/` (no se publica). Beagentry OS
   (`../beagentry-os`) usa el mismo isotipo y el naranja como acento.
+- **Blanco y negro (2026-12-02).** Portada, legal y marca pasan a minimalista:
+  tinta `#0A0A0A`, papel `#FFFFFF`, gris `#8C8C8C`, lineas de 1 px `#EAEAEA`,
+  sin naranja (el punto de la «b» va del color de la letra), titulares en peso
+  500, botones en pildora y sin sombras. Los labs (`vela/`, `motor/`,
+  `turbofan/`, etc.) y Beagentry OS siguen con la paleta anterior.
 - `captacion/` — prospecto → gancho verificado → demo → llamada. Ver su README.
 - `docs/` — TODO lo publico. Es lo que sirve GitHub Pages (repo `ok2iatool-coder/Beagentry-Solutions`, Settings > Pages > main, carpeta /docs) y lo que se sube tal cual a `public_html` en Hostinger. Dentro: `index.html` + `logo.png` (la web de la agencia, correo ok2iatool@gmail.com), `vela/` (producto ficticio, agente de WhatsApp) y `shadow-blade/` (copia estatica de `../shinobi-scroll`: tres modelos 3D con scroll; si cambia el original, volver a copiar index.html, main.js, assets/ y vendor/), `motor/` (el Le Rhone 9C de `escuela/obras/lerhone9c` con despiece animado; three.js propio en `motor/vendor/`) y `nova-engine/` (el editor 3D compilado, ver abajo), mas `legal/` (aviso legal, privacidad y cookies) y `fuentes/` (las tipografias, servidas desde aqui y no desde Google).
 - La galeria "Avances" de la web se rellena en la lista `AVANCES` al principio del script de `docs/index.html`; los enlaces son relativos para que valgan en localhost, Pages y Hostinger.
