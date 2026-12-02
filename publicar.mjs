@@ -81,7 +81,8 @@ function publicarGit() {
 // (push forzado). No se toca a mano. Hostinger la despliega en public_html.
 function publicarHostinger() {
   const s = git('subtree', 'split', '--prefix', 'docs');
-  const sha = s.salida.trim().split('\n').pop().trim();
+  // la salida mezcla el hash (stdout) con el progreso (stderr): se busca el hash
+  const sha = (s.salida.match(/^[0-9a-f]{40}$/m) || [''])[0];
   if (s.code !== 0 || !/^[0-9a-f]{40}$/.test(sha)) { err('hostinger: fallo el subtree split\n' + s.salida); process.exit(1); }
   const remoto = git('ls-remote', 'origin', 'refs/heads/hostinger').salida.split(/\s/)[0];
   if (remoto === sha) { log('hostinger: la rama ya esta al dia'); return; }
