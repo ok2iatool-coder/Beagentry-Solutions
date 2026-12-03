@@ -25,11 +25,12 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
 - **Marketing System (2026-12-03).** La portada deja de ser la de la agencia y pasa a
   presentar solo Beagentry Marketing System, con el logo nuevo de la «B» (trazos en
   `docs/marca/sprite.svg`, `logo.svg`, `simbolo.svg`; favicon, `logo.png`, `og.png` y
-  `apple-touch-icon.png` regenerados). Los botones «Descargar» bajan el instalador de
-  Windows desde GitHub Releases (`releases/latest/download/Beagentry-Marketing-System-Setup.exe`):
-  la dirección está en `window.APP_URL`, al principio del `<body>` de `docs/index.html`.
-  Para sacar una versión nueva, crea otro release marcado como «latest» con un archivo
-  del MISMO nombre, y actualiza la versión y el tamaño de la línea `.req` del hero.
+  `apple-touch-icon.png` regenerados). Los botones «Descargar» llevan, de momento, a
+  `docs/proximamente/` (aviso «Próximamente» + servidor de Discord). La dirección está en
+  `window.APP_URL`, al principio del `<body>` de `docs/index.html`. Cuando se publique la
+  app, cámbiala por la descarga de GitHub Releases
+  (`releases/latest/download/Beagentry-Marketing-System-Setup.exe`, mismo nombre de
+  archivo en cada release «latest») y pon versión y tamaño en la línea `.req` del hero.
   Las capturas de la app están en `docs/marketing-system/`. Sigue SIN precios.
   La portada anterior está en `archivo/index-2026-12-agencia.html`.
 - `captacion/` — prospecto → gancho verificado → demo → llamada. Ver su README.

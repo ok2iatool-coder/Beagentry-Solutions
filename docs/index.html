@@ -27,8 +27,8 @@
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <!-- Sin precios ni Offer A PROPOSITO: ver beagentry/README.md, punto Legal.
-     Esta portada presenta el producto y enlaza a la descarga de la app de Windows
-     (GitHub Releases); el plan se ve dentro de la app. -->
+     Esta portada presenta el producto. Mientras la app no se publica, los botones
+     «Descargar» llevan a /proximamente/ (aviso + Discord). -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,8 +57,6 @@
       "name": "Beagentry Marketing System",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Windows 10, Windows 11",
-      "downloadUrl": "https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe",
-      "softwareVersion": "0.1.0",
       "description": "Agentes de IA que conocen tu marca, crean vídeos y publicaciones, las programan en tus redes, buscan clientes y vigilan a tu competencia. Tú apruebas antes de que salga nada.",
       "image": "https://beagentry.com/marketing-system/inicio-claro.webp",
       "publisher": { "@id": "https://beagentry.com/#autor" }
@@ -259,10 +257,10 @@ footer a:hover{color:var(--tinta)}
 </head>
 <body>
 
-<!-- Descarga de la app de Windows: el último instalador publicado en GitHub Releases
-     (repo Beagentry-Solutions). Todos los botones con class="app" la usan. Para publicar
-     una versión nueva, subir el .exe con este mismo nombre a una release marcada como «latest». -->
-<script>window.APP_URL = "https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe";</script>
+<!-- Adónde llevan los botones con class="app". Ahora: la página «Próximamente».
+     Cuando se publique la app, poner aquí la descarga de GitHub Releases:
+     https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe -->
+<script>window.APP_URL = "/proximamente/";</script>
 
 <nav class="prin" aria-label="Principal"><div class="wrap">
   <a class="marca" href="/" aria-label="Beagentry Marketing System, inicio">
@@ -275,7 +273,7 @@ footer a:hover{color:var(--tinta)}
     <a href="#como">Cómo funciona</a>
     <a href="#preguntas">Preguntas</a>
     <a class="dc" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener" aria-label="Comunidad en Discord" title="Comunidad en Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
-    <a class="btn lleno peq app" href="https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe">Descargar</a>
+    <a class="btn lleno peq app" href="/proximamente/">Descargar</a>
   </div>
 </div></nav>
 
@@ -287,10 +285,10 @@ footer a:hover{color:var(--tinta)}
       <h1 class="ap d1">Tu marketing,<br><span class="gr">en piloto</span> automático.</h1>
       <p class="sub ap d2">Un equipo de agentes de IA que conoce tu negocio, crea vídeos y publicaciones, las programa en tus redes, busca clientes y vigila a tu competencia. Tú solo revisas y apruebas.</p>
       <div class="acciones ap d3">
-        <a class="btn lleno app" href="https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Descargar para Windows</a>
+        <a class="btn lleno app" href="/proximamente/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Descargar para Windows</a>
         <a class="btn hueco dc-btn" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg> Únete al Discord</a>
       </div>
-      <p class="req ap d3">Windows 10 y 11 · 185 MB · Versión 0.1.0</p>
+      <p class="req ap d3">Para Windows 10 y 11 · Muy pronto</p>
       <ul class="notas ap d3">
         <li>Sin saber de marketing</li>
         <li>Nada se publica sin tu visto bueno</li>
@@ -389,7 +387,7 @@ footer a:hover{color:var(--tinta)}
     <div class="ap"><span class="mono">Preguntas</span><h2>Lo que nos suelen preguntar.</h2></div>
   </div>
   <div class="preguntas ap">
-    <details><summary>¿Cómo la instalo?</summary><p>Descarga el instalador y ábrelo. Si Windows avisa de que «protegió su PC», pulsa «Más información» y después «Ejecutar de todas formas»: sale porque el instalador todavía no está firmado. Al abrir la app, pega tu clave de IA en Ajustes y cuéntale tu negocio.</p></details>
+    <details><summary>¿Cuándo puedo descargarla?</summary><p>Muy pronto. Estamos dando los últimos retoques a la app de Windows. Únete a nuestro <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">servidor de Discord</a> y te avisaremos el día que salga.</p></details>
     <details><summary>¿Dónde se guardan mis datos?</summary><p>En tu ordenador. La app guarda tu marca, tus publicaciones y tus contactos en local. Solo sale lo necesario para cada tarea: a la IA que elijas y a las redes donde publicas.</p></details>
     <details><summary>¿Necesito saber de marketing?</summary><p>No. Le cuentas tu negocio como se lo contarías a un cliente y el equipo se encarga del resto. Tú solo decides si te gusta lo que propone.</p></details>
     <details><summary>¿Publica algo sin que lo vea?</summary><p>No. Todo pasa por tu aprobación. Si activas el piloto automático, el equipo prepara la semana solo y tú la apruebas de una vez.</p></details>
@@ -402,9 +400,9 @@ footer a:hover{color:var(--tinta)}
 <section class="cierre"><div class="wrap">
   <svg class="simb ap" viewBox="0 0 358 307" aria-hidden="true"><use href="/marca/sprite.svg#simbolo"/></svg>
   <h2 class="ap d1">Deja que tu marketing<br>trabaje solo.</h2>
-  <p class="sub ap d2">Descarga Marketing System y pon a tu equipo a trabajar hoy.</p>
+  <p class="sub ap d2">Llega muy pronto para Windows. Únete al Discord y te avisamos el primer día.</p>
   <div class="acciones ap d3">
-    <a class="btn lleno app" href="https://github.com/ok2iatool-coder/Beagentry-Solutions/releases/latest/download/Beagentry-Marketing-System-Setup.exe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Descargar para Windows</a>
+    <a class="btn lleno app" href="/proximamente/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Descargar para Windows</a>
     <a class="btn hueco" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Únete a la comunidad en Discord</a>
   </div>
 </div></section>
