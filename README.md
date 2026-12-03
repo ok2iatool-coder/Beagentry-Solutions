@@ -22,6 +22,16 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
   sin naranja (el punto de la «b» va del color de la letra), titulares en peso
   500, botones en pildora y sin sombras. Los labs (`vela/`, `motor/`,
   `turbofan/`, etc.) y Beagentry OS siguen con la paleta anterior.
+- **Marketing System (2026-12-03).** La portada deja de ser la de la agencia y pasa a
+  presentar solo Beagentry Marketing System, con el logo nuevo de la «B» (trazos en
+  `docs/marca/sprite.svg`, `logo.svg`, `simbolo.svg`; favicon, `logo.png`, `og.png` y
+  `apple-touch-icon.png` regenerados). Los botones «Descargar» bajan el instalador de
+  Windows desde GitHub Releases (`releases/latest/download/Beagentry-Marketing-System-Setup.exe`):
+  la dirección está en `window.APP_URL`, al principio del `<body>` de `docs/index.html`.
+  Para sacar una versión nueva, crea otro release marcado como «latest» con un archivo
+  del MISMO nombre, y actualiza la versión y el tamaño de la línea `.req` del hero.
+  Las capturas de la app están en `docs/marketing-system/`. Sigue SIN precios.
+  La portada anterior está en `archivo/index-2026-12-agencia.html`.
 - `captacion/` — prospecto → gancho verificado → demo → llamada. Ver su README.
 - `docs/` — TODO lo publico. Es lo que sirve Hostinger en beagentry.com (via la rama `hostinger`, ver Alojamiento abajo; repo `ok2iatool-coder/Beagentry-Solutions`). Dentro: `index.html` + `logo.png` (la web de la agencia, correo ok2iatool@gmail.com), `vela/` (producto ficticio, agente de WhatsApp) y `shadow-blade/` (copia estatica de `../shinobi-scroll`: tres modelos 3D con scroll; si cambia el original, volver a copiar index.html, main.js, assets/ y vendor/), `motor/` (el Le Rhone 9C de `escuela/obras/lerhone9c` con despiece animado; three.js propio en `motor/vendor/`) y `nova-engine/` (el editor 3D compilado, ver abajo), mas `legal/` (aviso legal, privacidad y cookies) y `fuentes/` (las tipografias, servidas desde aqui y no desde Google).
 - La galeria "Avances" de la web se rellena en la lista `AVANCES` al principio del script de `docs/index.html`; los enlaces son relativos para que valgan en localhost, Pages y Hostinger.
