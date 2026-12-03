@@ -141,7 +141,7 @@ nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;hei
 .ventana .barra i{width:9px;height:9px;border-radius:50%;background:var(--linea-2)}
 .ventana .barra span{position:absolute;inset:0;display:grid;place-items:center;font-size:.7rem;font-weight:600;color:var(--gris)}
 .pantallas{position:absolute;inset:30px 0 0}
-.pantallas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.03);transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.pantallas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.03);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
 .pantallas img.ver{opacity:1;transform:none}
 .brillo{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%);animation:brillo 6s ease-in-out 2s infinite}
 @keyframes brillo{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
@@ -449,7 +449,7 @@ footer a:hover{color:var(--tinta)}
     k++;
   };
   setTimeout(paso, 1400);
-  if (!quieto) setInterval(paso, 3200);
+  if (!quieto) setInterval(paso, 5500);
 
   // La ventana sigue un poco al ratón
   const giro = document.getElementById("giro"), escena = document.getElementById("escena");
