@@ -134,13 +134,15 @@ nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;hei
 /* Ventana 3D con la app */
 .escena{position:relative;height:560px;perspective:1400px;perspective-origin:50% 40%}
 .giro{position:absolute;inset:0;transition:transform .9s var(--salto)}
-.ventana{position:absolute;left:4%;top:60px;width:118%;aspect-ratio:2880/1824;border-radius:16px;overflow:hidden;background:var(--papel-2);border:1px solid var(--linea-2);box-shadow:var(--sombra);
-  transform:perspective(1400px) rotateY(-26deg) rotateX(6deg);transform-origin:0 50%;animation:entra 1.6s var(--salto) .2s both}
-@keyframes entra{from{opacity:0;transform:perspective(1400px) rotateY(-60deg) rotateX(12deg) translateZ(-300px) translateX(120px)}to{opacity:1;transform:perspective(1400px) rotateY(-26deg) rotateX(6deg)}}
-.ventana .barra{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--linea);background:var(--papel);position:relative;z-index:2}
-.ventana .barra i{width:9px;height:9px;border-radius:50%;background:var(--linea-2)}
-.ventana .barra span{position:absolute;inset:0;display:grid;place-items:center;font-size:.7rem;font-weight:600;color:var(--gris)}
-.pantallas{position:absolute;inset:30px 0 0}
+/* La ventana se dibuja 1,5 veces más grande y se encoge con scale(): así Chrome
+   la pinta con detalle de sobra y no se ve borrosa al inclinarla y ampliarla. */
+.ventana{position:absolute;left:4%;top:60px;width:177%;aspect-ratio:2880/1824;border-radius:24px;overflow:hidden;background:var(--papel-2);border:1.5px solid var(--linea-2);box-shadow:var(--sombra);
+  transform:translateY(33.333%) perspective(1400px) rotateY(-26deg) rotateX(6deg) translateY(-33.333%) scale(.6667);transform-origin:0 0;animation:entra 1.6s var(--salto) .2s both}
+@keyframes entra{from{opacity:0;transform:translateY(33.333%) perspective(1400px) rotateY(-60deg) rotateX(12deg) translateZ(-300px) translateX(120px) translateY(-33.333%) scale(.6667)}to{opacity:1;transform:translateY(33.333%) perspective(1400px) rotateY(-26deg) rotateX(6deg) translateY(-33.333%) scale(.6667)}}
+.ventana .barra{height:45px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--linea);background:var(--papel);position:relative;z-index:2}
+.ventana .barra i{width:13.5px;height:13.5px;border-radius:50%;background:var(--linea-2)}
+.ventana .barra span{position:absolute;inset:0;display:grid;place-items:center;font-size:1.05rem;font-weight:600;color:var(--gris)}
+.pantallas{position:absolute;inset:45px 0 0}
 .pantallas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.03);transition:opacity 1s var(--ease),transform 1.4s var(--ease)}
 .pantallas img.ver{opacity:1;transform:none}
 .brillo{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-100%);animation:brillo 6s ease-in-out 2s infinite}
@@ -152,7 +154,7 @@ nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;hei
 .noti .ic svg{width:17px;height:17px}
 .noti.ver{opacity:1;transform:none}
 .n1{left:-4%;top:20px}.n2{right:2%;top:200px}.n3{left:8%;bottom:40px}
-@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.escena{height:420px}.ventana{width:100%;left:0}.n2{right:0}}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.escena{height:420px}.ventana{width:150%;left:0}.n2{right:0}}
 @media(max-width:560px){.escena{height:300px}.noti{font-size:.75rem;padding:9px 12px 9px 9px}.noti .ic{width:28px;height:28px}.n1{left:0}}
 
 /* Frase grande */
@@ -420,12 +422,19 @@ footer a:hover{color:var(--tinta)}
   document.querySelectorAll(".ap").forEach((el) => io.observe(el));
 
   // Ventana de la portada: pantallas que se van turnando y avisos que salen hacia ti
-  const PANT = ["inicio", "videos", "publicacion", "piloto"];
   const pc = document.getElementById("pantallas");
+  // Captura al tamaño justo para esta pantalla: una imagen mucho más grande que
+  // la ventana se ve granulada al inclinarla en 3D.
+  const captura = (n) => {
+    const hace = (pc.offsetWidth || 1000) * 1.35 * (devicePixelRatio || 1);
+    const w = hace <= 1440 ? "-1440" : hace <= 2160 ? "-2160" : "";
+    return `/marketing-system/${n}${w}.webp`;
+  };
+  const PANT = ["inicio", "videos", "publicacion", "piloto"];
   const imgs = PANT.map((n, i) => {
     const im = new Image();
     im.alt = "";
-    im.src = `/marketing-system/${n}-${oscuro() ? "oscuro" : "claro"}.webp`;
+    im.src = captura(`${n}-${oscuro() ? "oscuro" : "claro"}`);
     if (i === 0) im.className = "ver";
     pc.appendChild(im);
     return im;

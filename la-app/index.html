@@ -345,7 +345,7 @@ footer a:hover{color:var(--tinta)}
     const [, img, t, p] = REC[i];
     vi.classList.add("sale");
     setTimeout(() => {
-      vi.src = `/marketing-system/${img}-oscuro.webp`;
+      { const hace = (vi.offsetWidth || 1000) * (devicePixelRatio || 1); vi.src = `/marketing-system/${img}-oscuro${hace <= 1440 ? "-1440" : hace <= 2160 ? "-2160" : ""}.webp`; }
       vi.alt = `Beagentry Marketing System: ${t.toLowerCase()}`;
       vt.textContent = t; vp.textContent = p;
     }, primera ? 0 : 220);
