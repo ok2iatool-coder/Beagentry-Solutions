@@ -258,6 +258,47 @@ footer a:hover{color:var(--tinta)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ap{opacity:1;transform:none}
 }
+
+/* Menú: cada sección es su propia página */
+.links a[aria-current="page"]{color:var(--tinta);font-weight:600}
+.links-movil{display:none}
+@media(max-width:860px){
+  .links-movil{display:flex;gap:22px;overflow-x:auto;padding:0 5vw 12px;font-size:.9rem;scrollbar-width:none}
+  .links-movil::-webkit-scrollbar{display:none}
+  .links-movil a{text-decoration:none;color:var(--tinta-2);white-space:nowrap}
+  .links-movil a[aria-current="page"]{color:var(--tinta);font-weight:600}
+}
+/* Páginas interiores */
+.interior > section:first-child{border-top:0;padding-top:90px}
+.cab h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:650;letter-spacing:-.05em;line-height:1.02}
+.sigue{padding:60px 0;border-top:1px solid var(--linea)}
+.sigue a{display:flex;justify-content:space-between;align-items:center;gap:20px;text-decoration:none;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:650;letter-spacing:-.04em}
+.sigue a span{font-size:.75rem;letter-spacing:.22em;font-weight:600;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:6px}
+.sigue a b{font-weight:400;transition:transform .3s var(--salto)}
+.sigue a:hover b{transform:translateX(8px)}
+/* Descubre (portada) */
+.descubre{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
+.descubre a{background:var(--papel);padding:28px 24px 30px;text-decoration:none;transition:background .3s}
+.descubre a:hover{background:var(--papel-2)}
+.descubre a b{display:flex;justify-content:space-between;font-weight:650;font-size:1.05rem;letter-spacing:-.02em}
+.descubre a b i{font-style:normal;font-weight:400;transition:transform .3s var(--salto)}
+.descubre a:hover b i{transform:translateX(5px)}
+.descubre a span{display:block;color:var(--tinta-2);font-size:.92rem;margin-top:8px}
+@media(max-width:960px){.descubre{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.descubre{grid-template-columns:1fr}}
+
+/* Portada con scroll: al entrar solo se ve la pantalla torcida en primer plano;
+   al bajar se coloca a la derecha y va apareciendo todo. Luego se queda quieta
+   y sigue la página. Solo en pantallas grandes y sin "reducir movimiento". */
+.js-intro .intro{height:270vh}
+.js-intro .intro .hero{position:sticky;top:70px;height:calc(100vh - 70px);display:flex;align-items:center;padding:0}
+.js-intro .intro .hero > .wrap{width:min(1180px,90vw)}
+.js-intro .hero .escena{will-change:transform;z-index:2}
+.js-intro .hero:not(.listo) .noti{opacity:0!important;transform:translateY(16px) scale(.9)!important}
+.desliza{display:none}
+.js-intro .desliza{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);pointer-events:none;z-index:3}
+.desliza i{width:1px;height:38px;background:linear-gradient(var(--gris),transparent);animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
 </head>
 <body>
@@ -273,17 +314,26 @@ footer a:hover{color:var(--tinta)}
     <small>Marketing System</small>
   </a>
   <div class="links">
-    <a href="#que-hace">Qué hace</a>
-    <a href="#para-quien">Para quién</a>
-    <a href="#recorrido">La app</a>
-    <a href="#como">Cómo funciona</a>
-    <a href="#preguntas">Preguntas</a>
+    <a href="/que-hace/">Qué hace</a>
+    <a href="/para-quien/">Para quién</a>
+    <a href="/la-app/">La app</a>
+    <a href="/como-funciona/">Cómo funciona</a>
+    <a href="/preguntas/">Preguntas</a>
     <a class="dc" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener" aria-label="Comunidad en Discord" title="Comunidad en Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
     <a class="btn lleno peq app" href="/proximamente/">Descargar</a>
   </div>
+</div>
+<div class="links-movil" aria-label="Secciones">
+  <a href="/que-hace/">Qué hace</a>
+  <a href="/para-quien/">Para quién</a>
+  <a href="/la-app/">La app</a>
+  <a href="/como-funciona/">Cómo funciona</a>
+  <a href="/preguntas/">Preguntas</a>
 </div></nav>
 
+<div class="intro" id="intro">
 <header class="hero">
+  <div class="desliza" id="desliza" aria-hidden="true">Desliza<i></i></div>
   <div class="panal" aria-hidden="true"></div>
   <div class="wrap">
     <div>
@@ -316,113 +366,23 @@ footer a:hover{color:var(--tinta)}
     </div>
   </div>
 </header>
+</div>
 
 <div class="frase"><div class="wrap ap" id="frase">
   <p><span class="gris">El marketing ya no</span> <span class="tachado gris">lo gestionas tú.</span><br>Es <span class="subr">automático.</span></p>
 </div></div>
 
-<section id="que-hace"><div class="wrap">
+<section id="descubre"><div class="wrap">
   <div class="cab">
-    <div class="ap"><span class="mono">Qué hace por ti</span><h2>Todo el marketing de tu negocio, en un solo sitio.</h2></div>
-    <p class="sub ap d1">Le cuentas una vez quién eres y a quién vendes. A partir de ahí, cada agente hace su parte y te deja el trabajo listo para aprobar.</p>
+    <div class="ap"><span class="mono">Descubre más</span><h2>Todo, con calma y por partes.</h2></div>
+    <p class="sub ap d1">Cada parte de Beagentry Marketing System tiene su propia página.</p>
   </div>
-  <div class="funciones">
-    <div class="fn ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg></span><h3>Cerebro de marca</h3><p>Aprende qué vendes, a quién y por qué te eligen. Sube tu logo y un PDF de tu empresa y rellena la ficha solo.</p></div>
-    <div class="fn ap d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><h3>Vídeos con IA</h3><p>Escribes una idea en una frase y sale un anuncio con guion, imágenes, voz y música, listo para Reels y TikTok.</p></div>
-    <div class="fn ap d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg></span><h3>Publicación programada</h3><p>Planifica la semana, escribe cada post adaptado a cada red y lo publica a su hora.</p></div>
-    <div class="fn ap"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><h3>Busca clientes</h3><p>Encuentra perfiles que encajan con tu cliente ideal y te deja escrito el primer mensaje.</p></div>
-    <div class="fn ap d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Vigila a tu competencia</h3><p>Sigue sus precios, sus canales y lo que publican, y te avisa cuando hay un hueco que aprovechar.</p></div>
-    <div class="fn ap d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span><h3>Recicla lo que ya tienes</h3><p>Convierte un vídeo o un texto en piezas nuevas para cada red, sin empezar de cero.</p></div>
-  </div>
-</div></section>
-
-<section id="para-quien"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">Para quién es</span><h2>Negocios a los que les encaja.</h2></div>
-    <p class="sub ap d1">Si tienes clientes y redes que no te da tiempo a llevar, te sirve. Estos son los comercios donde más se nota.</p>
-  </div>
-  <div class="funciones negocios ap">
-    <div class="fn"><h3>Restaurantes y cafeterías</h3><p>El plato del día en vídeo, la carta en redes y reseñas que traen reservas.</p></div>
-    <div class="fn"><h3>Peluquerías y estética</h3><p>Antes y después, huecos libres de la semana y promociones de temporada.</p></div>
-    <div class="fn"><h3>Gimnasios y estudios</h3><p>Retos, clases nuevas y campañas para captar socios en enero y septiembre.</p></div>
-    <div class="fn"><h3>Clínicas y fisioterapia</h3><p>Consejos útiles que generan confianza y una web que Google encuentra.</p></div>
-    <div class="fn"><h3>Tiendas de barrio y moda</h3><p>Novedades, rebajas y tu escaparate publicado cada semana sin esfuerzo.</p></div>
-    <div class="fn"><h3>Tiendas online</h3><p>Anuncios probados antes de pagar y el espía de anuncios de tu competencia.</p></div>
-    <div class="fn"><h3>Inmobiliarias</h3><p>Vídeos de cada vivienda y búsqueda de propietarios y compradores.</p></div>
-    <div class="fn"><h3>Academias y formación</h3><p>Campañas de matrícula por temporada y contenido que demuestra lo que enseñas.</p></div>
-    <div class="fn"><h3>Reformas y oficios</h3><p>Trabajos terminados en vídeo y aparecer cuando te buscan en tu zona.</p></div>
-    <div class="fn"><h3>Asesorías y despachos</h3><p>Artículos, LinkedIn y prospección de empresas que necesitan tu servicio.</p></div>
-    <div class="fn"><h3>Hoteles y turismo rural</h3><p>El entorno en vídeo, campañas por temporada y vigilancia de la competencia.</p></div>
-    <div class="fn"><h3>Fotógrafos y eventos</h3><p>Tu portfolio reciclado en piezas para cada red y clientes nuevos cada mes.</p></div>
-  </div>
-  <p class="otro ap">¿No ves el tuyo? Pregúntanos en el <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Discord</a> y te decimos si te encaja.</p>
-</div></section>
-
-<section id="recorrido"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">La app por dentro</span><h2>Así trabaja tu equipo.</h2></div>
-    <p class="sub ap d1">Capturas reales de Beagentry Marketing System. Cada sección es un agente trabajando para ti.</p>
-  </div>
-  <div class="pestanas ap" role="tablist" id="pestanas"></div>
-  <div class="visor ap d1">
-    <div class="texto"><h3 id="vt"></h3><p id="vp"></p></div>
-    <div class="marco"><img id="vi" alt="" width="2880" height="1824" loading="lazy"></div>
-  </div>
-</div></section>
-
-<section id="como"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">Cómo funciona</span><h2>Tres pasos y el marketing va solo.</h2></div>
-    <p class="sub ap d1">Sin cursos, sin agencias y sin pasarte la tarde delante de Canva.</p>
-  </div>
-  <div class="pasos ap" id="pasos">
-    <div class="paso"><h3>Cuéntale tu negocio</h3><p>Rellena el Cerebro de marca en cinco minutos, o sube el dossier de tu empresa y lo hace él.</p><span class="barra-p"></span></div>
-    <div class="paso"><h3>El equipo prepara la semana</h3><p>El Director decide qué toca, el Redactor escribe, el Animador hace los vídeos y el Prospector busca clientes.</p><span class="barra-p"></span></div>
-    <div class="paso"><h3>Tú apruebas y se publica</h3><p>Revisas, cambias lo que quieras y das el visto bueno. Con el piloto automático, se repite cada semana.</p><span class="barra-p"></span></div>
-  </div>
-</div></section>
-
-<section id="equipo"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">Tu equipo</span><h2>Un departamento de marketing entero, trabajando para ti.</h2></div>
-    <p class="sub ap d1">Cada agente tiene un trabajo y todos comparten lo que saben de tu marca.</p>
-  </div>
-  <div class="equipo">
-    <div class="ag ap"><b><i></i>Director</b><span>Decide la estrategia y el plan de la semana.</span></div>
-    <div class="ag ap d1"><b><i></i>Redactor</b><span>Escribe cada publicación con tu tono.</span></div>
-    <div class="ag ap d2"><b><i></i>Guionista</b><span>Convierte una idea en un guion de vídeo.</span></div>
-    <div class="ag ap d3"><b><i></i>Animador</b><span>Crea las escenas y el movimiento.</span></div>
-    <div class="ag ap"><b><i></i>Locutor</b><span>Pone la voz a tus anuncios.</span></div>
-    <div class="ag ap d1"><b><i></i>Planificador</b><span>Reparte la semana entre tus redes.</span></div>
-    <div class="ag ap d2"><b><i></i>Prospector</b><span>Encuentra clientes y escribe el primer mensaje.</span></div>
-    <div class="ag ap d3"><b><i></i>Vigía</b><span>Vigila a la competencia y te avisa.</span></div>
-  </div>
-</div></section>
-
-<section id="control"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">Tú mandas</span><h2>Automático no quiere decir sin control.</h2></div>
-  </div>
-  <div class="control">
-    <div class="ap"><h3>Nada sale sin tu visto bueno</h3><p>Cada publicación, vídeo y mensaje pasa por ti antes de salir. Puedes cambiarlo, pedir otra versión o descartarlo.</p></div>
-    <div class="ap d1"><h3>Aprende de lo que funciona</h3><p>Mide los resultados y guarda lo que aprende en tu Cerebro de marca, para que cada semana salga mejor.</p></div>
-    <div class="ap d2"><h3>Elige tu IA</h3><p>Funciona con Claude, OpenRouter u Ollama. Puedes usar tus propias claves y saber siempre qué se usa y para qué.</p></div>
-  </div>
-</div></section>
-
-<section id="preguntas"><div class="wrap">
-  <div class="cab">
-    <div class="ap"><span class="mono">Preguntas</span><h2>Lo que nos suelen preguntar.</h2></div>
-  </div>
-  <div class="preguntas ap">
-    <details><summary>¿Habrá versión para Mac?</summary><p>Sí. Primero sale para Windows y después llegará a macOS. Lo anunciaremos en nuestro <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">servidor de Discord</a>.</p></details>
-    <details><summary>¿Cuándo puedo descargarla?</summary><p>Muy pronto. Estamos dando los últimos retoques a la app de Windows. Únete a nuestro <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">servidor de Discord</a> y te avisaremos el día que salga.</p></details>
-    <details><summary>¿Dónde se guardan mis datos?</summary><p>En tu ordenador. La app guarda tu marca, tus publicaciones y tus contactos en local. Solo sale lo necesario para cada tarea: a la IA que elijas y a las redes donde publicas.</p></details>
-    <details><summary>¿Necesito saber de marketing?</summary><p>No. Le cuentas tu negocio como se lo contarías a un cliente y el equipo se encarga del resto. Tú solo decides si te gusta lo que propone.</p></details>
-    <details><summary>¿Publica algo sin que lo vea?</summary><p>No. Todo pasa por tu aprobación. Si activas el piloto automático, el equipo prepara la semana solo y tú la apruebas de una vez.</p></details>
-    <details><summary>¿En qué redes publica?</summary><p>Directamente en X, y en Instagram, TikTok, LinkedIn y Facebook conectando tu cuenta de Ayrshare. Los vídeos salen en vertical para Reels y TikTok o en horizontal.</p></details>
-    <details><summary>¿Qué IA usa?</summary><p>La que elijas: Claude, OpenRouter u Ollama. Pegas tu clave en Ajustes y todos los agentes la usan.</p></details>
-    <details><summary>¿Para qué tipo de negocio sirve?</summary><p>Para cualquier negocio que quiera tener presencia en redes sin dedicarle horas: tiendas, clínicas, restaurantes, academias, profesionales y pequeñas empresas.</p></details>
+  <div class="descubre ap">
+    <a href="/que-hace/"><b>Qué hace<i>→</i></b><span>Vídeos, publicaciones, clientes y competencia en un solo sitio.</span></a>
+    <a href="/para-quien/"><b>Para quién es<i>→</i></b><span>Los negocios a los que mejor les encaja.</span></a>
+    <a href="/la-app/"><b>La app por dentro<i>→</i></b><span>Capturas reales de cada sección de la app.</span></a>
+    <a href="/como-funciona/"><b>Cómo funciona<i>→</i></b><span>Tres pasos y el marketing va solo.</span></a>
+    <a href="/preguntas/"><b>Preguntas frecuentes<i>→</i></b><span>Cuándo sale, tus datos, redes y Mac.</span></a>
   </div>
 </div></section>
 
@@ -491,39 +451,48 @@ footer a:hover{color:var(--tinta)}
     escena.addEventListener("mouseleave", () => (giro.style.transform = ""));
   }
 
-  // Recorrido por la app
-  const REC = [
-    ["Inicio", "inicio", "Todo de un vistazo", "Los primeros pasos, lo que el equipo tiene entre manos y accesos directos a lo que más usas."],
-    ["Cerebro de marca", "marca", "Lo que sabe de tu negocio", "Qué vendes, a quién y por qué te eligen. Todos los agentes trabajan con esto. Puedes rellenarlo subiendo un PDF."],
-    ["Vídeos", "videos", "De una frase a un anuncio", "El Guionista, el Director, el Animador, el Locutor y el Montador preparan un anuncio de hasta 40 segundos."],
-    ["Publicación", "publicacion", "La semana planificada", "El Planificador reparte la semana entre tus redes y el Redactor escribe cada publicación, lista para aprobar."],
-    ["Piloto automático", "piloto", "Cada semana, solo", "Elige cada cuánto trabaja el equipo y qué necesita tu visto bueno. El resto va solo."],
-    ["Competencia", "competencia", "Tu competencia, vigilada", "Precios, canales y huecos de tus competidores, para que sepas dónde ganarles."],
-    ["Clientes", "linkedin", "Clientes que encajan contigo", "El Prospector busca perfiles que encajan con tu cliente ideal y te deja el mensaje escrito."],
-  ];
-  const tabs = document.getElementById("pestanas"), vi = document.getElementById("vi"), vt = document.getElementById("vt"), vp = document.getElementById("vp");
-  let actual = -1;
-  vi.onload = () => vi.classList.remove("sale");
-  const mostrar = (i) => {
-    if (i === actual) return;
-    const primera = actual === -1;
-    actual = i;
-    [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", String(j === i)));
-    const [, img, t, p] = REC[i];
-    vi.classList.add("sale");
-    setTimeout(() => {
-      vi.src = `/marketing-system/${img}-oscuro.webp`;
-      vi.alt = `Beagentry Marketing System: ${t.toLowerCase()}`;
-      vt.textContent = t; vp.textContent = p;
-    }, primera ? 0 : 220);
+
+  // Portada con scroll: la pantalla empieza grande y centrada; al bajar va a su
+  // sitio y aparecen el título, el texto, los botones y los avisos.
+  const raiz = document.documentElement, intro = document.getElementById("intro"), heroEl = intro.querySelector(".hero");
+  const piezas = [...heroEl.querySelectorAll(".wrap > div:first-child > *")];
+  const desliza = document.getElementById("desliza");
+  const cl = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  let base = null, activo = false;
+  const puede = () => !quieto && innerWidth > 960 && innerHeight >= 620;
+  const medir = () => {
+    escena.style.transform = "";
+    const h = heroEl.getBoundingClientRect(), r = escena.getBoundingClientRect();
+    base = { dx: h.left + h.width / 2 - (r.left + r.width * 0.62), dy: h.top + h.height / 2 - (r.top + r.height * 0.5), s: Math.min(1.75, Math.max(1.1, (innerWidth * 0.6) / r.width)) };
   };
-  REC.forEach(([nombre], i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.role = "tab"; b.textContent = nombre;
-    b.addEventListener("click", () => mostrar(i));
-    tabs.appendChild(b);
-  });
-  mostrar(0);
+  const pinta = () => {
+    if (!activo) return;
+    const total = intro.offsetHeight - heroEl.offsetHeight;
+    const p = cl((scrollY - intro.offsetTop) / Math.max(1, total));
+    const e = eio(cl(p / 0.5));
+    escena.style.transform = `translate(${(base.dx * (1 - e)).toFixed(1)}px,${(base.dy * (1 - e)).toFixed(1)}px) scale(${(base.s + (1 - base.s) * e).toFixed(4)})`;
+    piezas.forEach((el, i) => {
+      const q = cl((p - 0.3 - i * 0.075) / 0.16);
+      el.style.opacity = q.toFixed(3);
+      el.style.transform = `translateY(${(28 * (1 - q)).toFixed(1)}px)`;
+    });
+    heroEl.classList.toggle("listo", p > 0.62);
+    desliza.style.opacity = (1 - cl(p / 0.08)).toFixed(3);
+  };
+  const preparar = () => {
+    const ok = puede();
+    if (ok !== activo) {
+      activo = ok;
+      raiz.classList.toggle("js-intro", ok);
+      piezas.forEach((el) => { el.classList.toggle("ap", !ok); el.classList.add("in"); if (!ok) { el.style.opacity = ""; el.style.transform = ""; } });
+      if (!ok) { escena.style.transform = ""; heroEl.classList.add("listo"); }
+    }
+    if (activo) { medir(); pinta(); }
+  };
+  preparar();
+  addEventListener("scroll", pinta, { passive: true });
+  addEventListener("resize", preparar);
 })();
 </script>
 </body>
