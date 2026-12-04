@@ -33,6 +33,15 @@ presupuesto que se le manda a un cliente, no publicado en beagentry.com.
   archivo en cada release «latest») y pon versión y tamaño en la línea `.req` del hero.
   Las capturas de la app están en `docs/marketing-system/`. Sigue SIN precios.
   La portada anterior está en `archivo/index-2026-12-agencia.html`.
+- **Beta privada (2026-12-04).** «Próximamente» tiene el bloque «Quiero ser beta tester»
+  (lleva al Discord, donde se pide acceso) y «Ya tengo código» → `docs/beta/`. Ahí el
+  beta tester mete su código BETA-XXXX-XXXX y, si vale, aparece la descarga: el enlace al
+  instalador va cifrado con cada código (AES-GCM + PBKDF2) y se descifra en el navegador.
+  `node beta/generar.cjs <url-instalador> [n]` crea los códigos (lista PRIVADA en
+  `Escritorio/Beagentry/Beagentry beta/`, nunca en el repo) y regenera `docs/beta/index.html`;
+  regenerar invalida los anteriores. Para cerrar la beta: `node beta/generar.cjs <url> 0`.
+  El instalador está en la release `beta-0.2.0` de GitHub (pública en el repo, pero no
+  enlazada desde la web).
 - `captacion/` — prospecto → gancho verificado → demo → llamada. Ver su README.
 - `docs/` — TODO lo publico. Es lo que sirve Hostinger en beagentry.com (via la rama `hostinger`, ver Alojamiento abajo; repo `ok2iatool-coder/Beagentry-Solutions`). Dentro: `index.html` + `logo.png` (la web de la agencia, correo ok2iatool@gmail.com), `vela/` (producto ficticio, agente de WhatsApp) y `shadow-blade/` (copia estatica de `../shinobi-scroll`: tres modelos 3D con scroll; si cambia el original, volver a copiar index.html, main.js, assets/ y vendor/), `motor/` (el Le Rhone 9C de `escuela/obras/lerhone9c` con despiece animado; three.js propio en `motor/vendor/`) y `nova-engine/` (el editor 3D compilado, ver abajo), mas `legal/` (aviso legal, privacidad y cookies) y `fuentes/` (las tipografias, servidas desde aqui y no desde Google).
 - La galeria "Avances" de la web se rellena en la lista `AVANCES` al principio del script de `docs/index.html`; los enlaces son relativos para que valgan en localhost, Pages y Hostinger.

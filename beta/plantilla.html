@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta privada · Beagentry Marketing System</title>
+<meta name="description" content="Acceso para beta testers de Beagentry Marketing System.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<!-- Beta privada. Solo quien tiene un código (lo das tú a cada beta tester aprobado)
+     puede ver el enlace de descarga: el enlace va cifrado con cada código (AES-GCM) y
+     se descifra en el navegador; el código no se envía a ningún sitio. La lista de
+     códigos NO está en el repositorio. Para regenerarlos o cerrar la beta, ver README. -->
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<style>
+:root{
+  --papel:#FFFFFF;--papel-2:#F6F6F6;--tinta:#0A0A0A;--tinta-2:#4D4D4D;--gris:#8C8C8C;--linea:#EAEAEA;--linea-2:#D4D4D4;
+  --discord:#5865F2;--ok:#16a34a;--mal:#dc2626;--ease:cubic-bezier(.2,.7,.2,1);--salto:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0A0A0A;--papel-2:#121212;--tinta:#F5F5F5;--tinta-2:#B3B3B3;--gris:#767676;--linea:#1F1F1F;--linea-2:#333333;--ok:#4ade80;--mal:#f87171}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+svg.logo{display:block;fill:currentColor}
+nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.marca svg{height:24px;width:auto}
+.marca small{padding-left:14px;border-left:1px solid var(--linea-2);line-height:1.6;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.volver{font-size:.94rem;color:var(--tinta-2);text-decoration:none}
+.volver:hover{color:var(--tinta)}
+@media(max-width:600px){.marca small{display:none}}
+
+main{flex:1;display:grid;place-items:center;padding:50px 0 80px}
+.caja{width:min(560px,90vw);text-align:center}
+.simb{width:56px;height:auto;margin:0 auto 26px;fill:currentColor;display:block}
+.estado{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--linea-2);border-radius:999px;font-size:.8rem;color:var(--tinta-2)}
+.estado i{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+h1{margin:22px 0 14px;font-size:clamp(2.4rem,7vw,3.8rem);font-weight:650;letter-spacing:-.05em;line-height:1}
+.sub{margin:0 auto;color:var(--tinta-2);font-size:1.05rem;max-width:480px}
+
+.tarjeta{margin-top:34px;padding:26px;border:1px solid var(--linea);border-radius:20px;background:var(--papel-2);text-align:left}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:8px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:14px 16px;border-radius:12px;border:1px solid var(--linea-2);background:var(--papel);color:var(--tinta);font:600 1.05rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+input:focus{outline:2px solid var(--tinta);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 .98rem Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--salto),opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.lleno{background:var(--tinta);color:var(--papel)}
+.btn.dc{background:var(--discord);color:#fff}
+.btn.grande{width:100%;padding:17px 24px;font-size:1.05rem}
+.msg{margin:12px 0 0;font-size:.9rem;min-height:1.4em}
+.msg.mal{color:var(--mal)}
+.ayuda{margin-top:18px;padding-top:18px;border-top:1px solid var(--linea);font-size:.9rem;color:var(--tinta-2)}
+.ayuda a{font-weight:600}
+#descarga[hidden],#pedir[hidden]{display:none}
+.ok{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:600;color:var(--ok)}
+ol{margin:18px 0 0;padding-left:20px;font-size:.92rem;color:var(--tinta-2)}
+ol li{margin-bottom:6px}
+ol b{color:var(--tinta)}
+footer{border-top:1px solid var(--linea);padding:28px 0 40px;font-size:.86rem;color:var(--gris)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--tinta)}
+</style>
+</head>
+<body>
+
+<nav class="prin" aria-label="Principal"><div class="wrap">
+  <a class="marca" href="/" aria-label="Beagentry Marketing System, inicio">
+    <svg class="logo" viewBox="0 0 1690 307" aria-hidden="true"><use href="/marca/sprite.svg#logo"/></svg>
+    <small>Marketing System</small>
+  </a>
+  <a class="volver" href="/proximamente/">← Volver</a>
+</div></nav>
+
+<main><div class="caja">
+  <svg class="simb" viewBox="0 0 358 307" aria-hidden="true"><use href="/marca/sprite.svg#simbolo"/></svg>
+  <span class="estado"><i></i> Beta privada · solo con invitación</span>
+  <h1>Acceso beta</h1>
+  <p class="sub">La beta de Beagentry Marketing System es solo para beta testers aprobados. Si ya tienes tu código, desbloquea aquí la descarga.</p>
+
+  <div class="tarjeta">
+    <form id="pedir">
+      <label for="codigo">Tu código de beta tester</label>
+      <div class="fila">
+        <input id="codigo" autocomplete="off" spellcheck="false" placeholder="BETA-XXXX-XXXX" maxlength="20" required>
+        <button class="btn lleno" id="boton" type="submit">Desbloquear</button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="ayuda">¿Aún no tienes código? Pídelo en nuestro <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">servidor de Discord</a>: revisamos cada solicitud y te lo enviamos si quedan plazas.</p>
+    </form>
+
+    <div id="descarga" hidden>
+      <p class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Código aceptado. ¡Bienvenido a la beta!</p>
+      <a class="btn lleno grande" id="enlace" href="#" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Descargar para Windows · 0.2.0 beta</a>
+      <ol>
+        <li><b>Abre el instalador.</b> Si Windows avisa de que «protegió su PC», pulsa «Más información» y «Ejecutar de todas formas»: sale porque la beta aún no está firmada.</li>
+        <li><b>Conecta una IA en Ajustes:</b> tu clave de Claude u OpenRouter, u Ollama gratis en tu ordenador. Sin ella, la app funciona en modo demo.</li>
+        <li><b>Cuéntale tu negocio</b> en Cerebro de marca y prueba lo que quieras.</li>
+        <li><b>Cuéntanos qué tal</b> en el Discord: fallos, dudas e ideas. Es lo que más nos ayuda.</li>
+      </ol>
+      <p class="ayuda">Windows 10 y 11 · Tus datos se guardan en tu ordenador. El código es personal: no lo compartas.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px"><a class="btn dc" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="__DISCORD__"/></svg> Soporte en Discord</a></p>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© <span id="anio">2026</span> Beagentry · Marketing System</span>
+  <nav aria-label="Legal"><a href="/legal/#privacidad">Privacidad</a><a href="/legal/#cookies">Cookies</a><a href="/legal/#uso">Uso</a><a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Discord</a></nav>
+</div></footer>
+
+<script>
+// Enlace de descarga cifrado con cada código de beta tester (AES-GCM, clave PBKDF2).
+const BETA = __CIFRADOS__;
+(() => {
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const form = document.getElementById("pedir"), input = document.getElementById("codigo");
+  const msg = document.getElementById("msg"), boton = document.getElementById("boton");
+
+  async function abrir(codigo) {
+    if (!crypto.subtle) throw new Error("Tu navegador no permite comprobar el código. Prueba con Chrome, Edge o Firefox actualizados.");
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo), "PBKDF2", false, ["deriveKey"]);
+    for (const x of BETA.cifrados) {
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64(x.s), iterations: BETA.iter, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      try {
+        const url = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(x.i) }, key, b64(x.c)));
+        if (url.startsWith("https://")) return url;
+      } catch { /* no es este */ }
+    }
+    return null;
+  }
+
+  input.addEventListener("input", () => { msg.textContent = ""; msg.className = "msg"; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const codigo = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BETA(\w{4})(\w{4})$/, "BETA-$1-$2");
+    if (!/^BETA-\w{4}-\w{4}$/.test(codigo)) { msg.textContent = "El código tiene la forma BETA-XXXX-XXXX."; msg.className = "msg mal"; return; }
+    boton.disabled = true; boton.textContent = "Comprobando…"; msg.textContent = "";
+    try {
+      const url = await abrir(codigo);
+      if (!url) { msg.textContent = "Ese código no es válido. Revisa que esté bien escrito o pídelo en el Discord."; msg.className = "msg mal"; return; }
+      document.getElementById("enlace").href = url;
+      form.hidden = true;
+      document.getElementById("descarga").hidden = false;
+    } catch (err) {
+      msg.textContent = err.message; msg.className = "msg mal";
+    } finally {
+      boton.disabled = false; boton.textContent = "Desbloquear";
+    }
+  });
+})();
+</script>
+</body>
+</html>
