@@ -40,8 +40,12 @@ fs.writeFileSync(lista, [
 
 const raiz = path.join(__dirname, "..");
 const discord = fs.readFileSync(path.join(raiz, "docs/proximamente/index.html"), "utf8").match(/<path d="(M20\.317[^"]+)"/)[1];
-const html = fs.readFileSync(path.join(__dirname, "plantilla.html"), "utf8")
-  .replace("__DISCORD__", discord)
-  .replace("__CIFRADOS__", JSON.stringify({ iter: ITER, cifrados }));
-fs.writeFileSync(path.join(raiz, "docs/beta/index.html"), html);
-console.log(`${codigos.length} códigos en ${lista}\ndocs/beta/index.html generado`);
+// La misma beta en español (docs/beta/) y en inglés (docs/en/beta/), con los mismos cifrados.
+for (const [plantilla, salida] of [["plantilla.html", "docs/beta/index.html"], ["plantilla.en.html", "docs/en/beta/index.html"]]) {
+  const html = fs.readFileSync(path.join(__dirname, plantilla), "utf8")
+    .replace("__DISCORD__", discord)
+    .replace("__CIFRADOS__", JSON.stringify({ iter: ITER, cifrados }));
+  fs.mkdirSync(path.dirname(path.join(raiz, salida)), { recursive: true });
+  fs.writeFileSync(path.join(raiz, salida), html);
+}
+console.log(`${codigos.length} códigos en ${lista}\ndocs/beta/index.html generado\ndocs/en/beta/index.html generado`);

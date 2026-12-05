@@ -9,6 +9,9 @@
 <link rel="icon" href="/marca/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://beagentry.com/proximamente/">
+<link rel="alternate" hreflang="es" href="https://beagentry.com/proximamente/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/coming-soon/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/proximamente/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beagentry">
 <meta property="og:title" content="Próximamente · Beagentry Marketing System">
@@ -90,6 +93,10 @@ footer a:hover{color:var(--tinta)}
 .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
 @keyframes aparece{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.ap{animation:none;opacity:1;transform:none}.punto{animation:none}}
+.links{display:flex;align-items:center;gap:18px}
+.links a.idioma{text-decoration:none;display:inline-flex;align-items:center;font-size:.76rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea-2);border-radius:8px;color:var(--tinta-2)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--tinta-2)}
+@media(max-width:860px){.links a.idioma{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -99,7 +106,7 @@ footer a:hover{color:var(--tinta)}
     <svg class="logo" viewBox="0 0 1690 307" aria-hidden="true"><use href="/marca/sprite.svg#logo"/></svg>
     <small>Marketing System</small>
   </a>
-  <a class="volver" href="/">← Volver al inicio</a>
+  <span class="links"><a class="idioma" href="/en/coming-soon/" hreflang="en" lang="en" title="English version">EN</a><a class="volver" href="/">← Volver al inicio</a></span>
 </div></nav>
 
 <main>

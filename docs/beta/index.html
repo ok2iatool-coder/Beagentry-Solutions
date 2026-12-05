@@ -70,7 +70,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--tinta)}
+.links{display:flex;align-items:center;gap:18px}
+.links a.idioma{text-decoration:none;display:inline-flex;align-items:center;font-size:.76rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea-2);border-radius:8px;color:var(--tinta-2)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--tinta-2)}
+@media(max-width:860px){.links a.idioma{display:inline-flex}}
 </style>
+<link rel="alternate" hreflang="es" href="https://beagentry.com/beta/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/beta/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/beta/">
 </head>
 <body>
 
@@ -79,7 +86,7 @@ footer a:hover{color:var(--tinta)}
     <svg class="logo" viewBox="0 0 1690 307" aria-hidden="true"><use href="/marca/sprite.svg#logo"/></svg>
     <small>Marketing System</small>
   </a>
-  <a class="volver" href="/proximamente/">← Volver</a>
+  <span class="links"><a class="idioma" href="/en/beta/" hreflang="en" lang="en" title="English version">EN</a><a class="volver" href="/proximamente/">← Volver</a></span>
 </div></nav>
 
 <main><div class="caja">
