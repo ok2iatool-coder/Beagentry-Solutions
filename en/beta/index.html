@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private beta · Beagentry Marketing System</title>
+<meta name="description" content="Beta tester access to Beagentry Marketing System.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<!-- Beta privada. Solo quien tiene un código (lo das tú a cada beta tester aprobado)
+     puede ver el enlace de descarga: el enlace va cifrado con cada código (AES-GCM) y
+     se descifra en el navegador; el código no se envía a ningún sitio. La lista de
+     códigos NO está en el repositorio. Para regenerarlos o cerrar la beta, ver README. -->
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<style>
+:root{
+  --papel:#FFFFFF;--papel-2:#F6F6F6;--tinta:#0A0A0A;--tinta-2:#4D4D4D;--gris:#8C8C8C;--linea:#EAEAEA;--linea-2:#D4D4D4;
+  --discord:#5865F2;--ok:#16a34a;--mal:#dc2626;--ease:cubic-bezier(.2,.7,.2,1);--salto:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0A0A0A;--papel-2:#121212;--tinta:#F5F5F5;--tinta-2:#B3B3B3;--gris:#767676;--linea:#1F1F1F;--linea-2:#333333;--ok:#4ade80;--mal:#f87171}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+svg.logo{display:block;fill:currentColor}
+nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.marca svg{height:24px;width:auto}
+.marca small{padding-left:14px;border-left:1px solid var(--linea-2);line-height:1.6;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.volver{font-size:.94rem;color:var(--tinta-2);text-decoration:none}
+.volver:hover{color:var(--tinta)}
+@media(max-width:600px){.marca small{display:none}}
+
+main{flex:1;display:grid;place-items:center;padding:50px 0 80px}
+.caja{width:min(560px,90vw);text-align:center}
+.simb{width:56px;height:auto;margin:0 auto 26px;fill:currentColor;display:block}
+.estado{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--linea-2);border-radius:999px;font-size:.8rem;color:var(--tinta-2)}
+.estado i{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+h1{margin:22px 0 14px;font-size:clamp(2.4rem,7vw,3.8rem);font-weight:650;letter-spacing:-.05em;line-height:1}
+.sub{margin:0 auto;color:var(--tinta-2);font-size:1.05rem;max-width:480px}
+
+.tarjeta{margin-top:34px;padding:26px;border:1px solid var(--linea);border-radius:20px;background:var(--papel-2);text-align:left}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:8px}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:14px 16px;border-radius:12px;border:1px solid var(--linea-2);background:var(--papel);color:var(--tinta);font:600 1.05rem/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+input:focus{outline:2px solid var(--tinta);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 .98rem Inter,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--salto),opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.lleno{background:var(--tinta);color:var(--papel)}
+.btn.dc{background:var(--discord);color:#fff}
+.btn.grande{width:100%;padding:17px 24px;font-size:1.05rem}
+.msg{margin:12px 0 0;font-size:.9rem;min-height:1.4em}
+.msg.mal{color:var(--mal)}
+.ayuda{margin-top:18px;padding-top:18px;border-top:1px solid var(--linea);font-size:.9rem;color:var(--tinta-2)}
+.ayuda a{font-weight:600}
+#descarga[hidden],#pedir[hidden]{display:none}
+.ok{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:600;color:var(--ok)}
+ol{margin:18px 0 0;padding-left:20px;font-size:.92rem;color:var(--tinta-2)}
+ol li{margin-bottom:6px}
+ol b{color:var(--tinta)}
+footer{border-top:1px solid var(--linea);padding:28px 0 40px;font-size:.86rem;color:var(--gris)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--tinta)}
+.links{display:flex;align-items:center;gap:18px}
+.links a.idioma{text-decoration:none;display:inline-flex;align-items:center;font-size:.76rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea-2);border-radius:8px;color:var(--tinta-2)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--tinta-2)}
+@media(max-width:860px){.links a.idioma{display:inline-flex}}
+</style>
+<link rel="alternate" hreflang="es" href="https://beagentry.com/beta/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/beta/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/beta/">
+</head>
+<body>
+
+<nav class="prin" aria-label="Main"><div class="wrap">
+  <a class="marca" href="/en/" aria-label="Beagentry Marketing System, home">
+    <svg class="logo" viewBox="0 0 1690 307" aria-hidden="true"><use href="/marca/sprite.svg#logo"/></svg>
+    <small>Marketing System</small>
+  </a>
+  <span class="links"><a class="idioma" href="/beta/" hreflang="es" lang="es" title="Versión en español">ES</a><a class="volver" href="/en/coming-soon/">← Back</a></span>
+</div></nav>
+
+<main><div class="caja">
+  <svg class="simb" viewBox="0 0 358 307" aria-hidden="true"><use href="/marca/sprite.svg#simbolo"/></svg>
+  <span class="estado"><i></i> Private beta · invite only</span>
+  <h1>Beta access</h1>
+  <p class="sub">The Beagentry Marketing System beta is for approved beta testers only. Got your code? Unlock the download here.</p>
+
+  <div class="tarjeta">
+    <form id="pedir">
+      <label for="codigo">Your beta tester code</label>
+      <div class="fila">
+        <input id="codigo" autocomplete="off" spellcheck="false" placeholder="BETA-XXXX-XXXX" maxlength="20" required>
+        <button class="btn lleno" id="boton" type="submit">Unlock</button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="ayuda">No code yet? Ask for one on our <a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Discord server</a>: we review every request and send you a code if there are spots left.</p>
+    </form>
+
+    <div id="descarga" hidden>
+      <p class="ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Code accepted. Welcome to the beta!</p>
+      <a class="btn lleno grande" id="enlace" href="#" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg> Download for Windows · 0.2.0 beta</a>
+      <ol>
+        <li><b>Open the installer.</b> If Windows says it "protected your PC", click "More info" and then "Run anyway": it shows up because the beta isn't signed yet.</li>
+        <li><b>Connect an AI in Settings:</b> your Claude or OpenRouter key, or Ollama for free on your own computer. Without one, the app runs in demo mode.</li>
+        <li><b>Tell it about your business</b> in Brand Brain and try whatever you like.</li>
+        <li><b>Tell us how it went</b> on Discord: bugs, questions and ideas. That's what helps us most.</li>
+      </ol>
+      <p class="ayuda">Windows 10 and 11 · Your data stays on your computer. Your code is personal: don't share it.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px"><a class="btn dc" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg> Support on Discord</a></p>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© <span id="anio">2026</span> Beagentry · Marketing System</span>
+  <nav aria-label="Legal"><a href="/en/legal/#privacy">Privacy</a><a href="/en/legal/#cookies">Cookies</a><a href="/en/legal/#terms">Terms</a><a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Discord</a></nav>
+</div></footer>
+
+<script>
+// Enlace de descarga cifrado con cada código de beta tester (AES-GCM, clave PBKDF2).
+const BETA = {"iter":60000,"cifrados":[{"s":"D/j+xqbv+gISUBR2W23OtA==","i":"VDxGaKmiyNtd0QIP","c":"lsg70mLQBrHcaXa0dgTb+Svxf0NSLROl/nwSAMpPPMmIlkMsVc5+0zywH/wcgnJhH+r2iE06QdpI3TsbTj27rB12W+f8GCDVxwnV2dctn0HV7k8QiUrXhSirsfp7+6APa5C/ION+5lsQ+5GXqF13SYD9DwcyvLca9liRik/xj08kFEaHEYaPSy193a8POpmyehg="},{"s":"VKE7TwkdYv1rGKn9Pzx/kg==","i":"k+ybKW8pVAZB2EwB","c":"/mRk0YOl8TkgYQ9nF5/WDz5Lc/HSJFnIH7v+pYAkSfRxMM2v5e+eLtrFN9rYa/bAALqD4azT+dw2gL497UOwqAFnq+Rfc1b+Rc32h1JTjSnw7RnLCJeC6XMlYOBCtPYkW+HQusf7SZA6rQLjCWG9hbZsaWZnjZki6CpFdzsKAkoMZMxRkbWpJWReeBG/UHjtpb4="},{"s":"11W6DY70+GjA/VliQE88JQ==","i":"k79g/hcdtauW36eH","c":"scjhusAvRbZaEHmdllqd6hK6VqPQVEO48x0FhKLdkZwRaoVwqCBys8O6b85dUcilQPVn/b2LDnqKB/zDN1W5iqJROSHCQ3E/Lvfbyl9FlBQ14DVxS6EW5nXg9dOxtMGJcszlMkMcb68eFiSbaaIHQmOcoIurkA4brgnxMWb3Ov3i0QuruSe3OdB2tsmUtCcFm48="},{"s":"syqr4bkKQ5cRtD2sO3mGQA==","i":"wJ8Y+BZNxseWLXVv","c":"xTZFiN1II8Oe/5uRdYEdURixRiVOusEW4ZCTOQuC6V3iPhWMecqQv+DWql/l0n1NDmSP3igdVunctxIOjOipBJ1n9i7iu2c/4zS4JMI6fgMdMks/ngewN9ccsdkkVHUKKvNJF99mJ+TWSPHrQGnVq+j9RZSJ34fmMP7b5g5krbZr+otXomSQibFIbMXrh7ibGcw="},{"s":"r0THhvDQ7YLKJE5wmOaGxw==","i":"DgegNFxZhgCHjhEk","c":"Jo80Sz0HPfW2rvvnN+qylxS7WYhpKJT9j/fCEW+wCW3IVLGPry6j3PuUKxug3Hmarqo1uV8cFfoY2Mh/xabV244CZrT8uE0LVVvvd1Rx2uZHFbfjT2R12JrMLLoiZq2Vau54DCi/qt33RdHXM5GXgYMwG8j8K7NqrzEVlsk5qOws/33Pv3xIZNlAn2tgFKkzhfg="},{"s":"800FLZ+Zh+zv8LmEVhms+g==","i":"MT33YeqOfFLzuGmD","c":"pnallIfepoe9lWS16oREfPayJiWmfRC6xexeStCbxM+CY8Jd1wSU99xH+QcqliBMpBV/jH+Cj85PLr6Ubf8tHcHAujciJfftp8D2qRZ1r8X/KpxutTgj2IPb4gPbtN3eeK2MVK2oF4YPSaA8uYKzewfBwCV68rnvfoAEvhVcCkCaz9E9AE96LFfK4qGEH4B0YJA="},{"s":"LW9MV9sqbcINj3ZL0k97bw==","i":"wgoIojClC4jmRC8V","c":"n5NYIMH8Ellgw4Rhw8autWA6MSTbSPaWu9NTD2Kl3I79Yn6DKfkbCa9gc19cj/VxVDwHSpdUIVEc16G8O9cEzN6NCVgK1qqvYOkHQ8sF0V8BZHP045KLDeWMG8JxEpcKikdYcosGEnEbRy5H+/SpjK9/r/h+UMyGooB8xeQYb5ZJTh4+JdRQcIU1e2udLxva86k="},{"s":"veLEh15BWxWgP3Zk+bH0Fw==","i":"TfwR531rI41E7vUB","c":"xgg1u2pX59y78b8H4lb4eaiUj90f87ONMos+sKSqakPnQ8m3/N/W4281czqPLPdaSFfXDpMOrzXl/WTJccSTDW3ivZVJeO48hsfEsnBEseD9xm+4Sc6IUGMF5Dn6sBO68f2e3QDPHv1HMtRrciH5bfQN54wLPd0ryoiSH7y9w8NJaSJo33ANJjSgF8wD/Z66I7M="},{"s":"PY7JDcfW18Sxm6zwSi3jfg==","i":"QuC5HgpYHh7xcWc0","c":"fLvgn73V+BFKc6tVLoQh4qOTYnP4SGu3GypYRPtDhrV4sSbzNRynK2mREhMKS87xwGQgiSLpp0aQdWrrwDZmXRoHHiZW8h+Bi5J11cpWE/UgQ06d0ZjyMbRBTTSpiK9LlgRCJXTlbN1rEtQ9bjer4Z1YsK3hZVwNeDd+iQafHpjmTYFmqYC6oq35er9tzZlIjAw="},{"s":"A9Xhoh6lRzZoefpKpDhFvQ==","i":"oIt9VGmpp9cDdkDq","c":"J5gnqou+BAqo2MYK8kP9a68B6rb2HRnqypHMS0TnPWh8vtWl6SsRGbof4VOiTHx6mx8Vn77z8IMABXePjWxT/bwK6QnFvOy9KmBlf84a/joL4AnJNgJjxPRGNdQLc+9VHvpFHumdtmk53pSJ60yAUHMEWRUSuhJnlX7tFuNxpGTEiGzvx27stvJy8rB3jmzrKbc="},{"s":"SaPZ2Ql+lAdxBKTyFdtuTQ==","i":"H4Frg7k+0bHNhmAn","c":"pHPT82qu5S3KbNxSzPW0XZB+28vXDq6RFt/mAbMQhp+Oe4lodPyh89bOaWOQmZdsCqHqDlWdYYf1JanQWbu008ABePFUhl2GajfjKrOce+TJLWSAjSpC4So5bkVyVWyhkkJ4f0JBRRymsv4ib1NWH1LOrKj1MCPnz0UBw8z5yHr91zj3jvKBSnuT+nDs6Aub+Wc="},{"s":"4xe1zHrKMEKU6gTWus46Ig==","i":"XLuaHbTZp/aY1ekQ","c":"NB6IY2xz+++TKTi7YnKZPxXrYmD827Pf2/fmk1UHd0GBJRIrYLHnnKkCnZfyIVu9hHqwxc+rjL7llFE3rteKxXElwy12fb6ezLVsYBVMDPr2fx62up6KlZBKk8IuUzpw19t//A9R/yWJr08b0JisUZkvgHqM3HbdyBN0NOSyK3njAVE9U8AmtGKGs3Hsldn+KKs="},{"s":"/pdW2xnYDwbyBIj27amPpQ==","i":"zdvCyXZfnBbhWIfR","c":"7wqoM4EEr3tQPaIWa27GaYrxOVzzxNx89FUA6UkAhEPfwNv7gQ9G4i9SYa/jNMjPBjTZ1V5gdfPHHEHP2bQmEn6e6GEukn+vWk/jqNnnug5pWJsLFMTL6NpSECJUysK83jNYQChlD5IeYibs5z/4+dgmTRn1QGq3kYpDpAHZlXtDpthYiq8Gj6bVjPW6CzfoSu4="},{"s":"wWdC8cAZ5YzGsLJFPkOilw==","i":"uB191dhqy3Dj7BRa","c":"3Q8+cZnE9ODITfEf5UuSUhMD6SC7/QIni6GUUchK1Ilm5nICfEFOsi8QHKa3KCo5NAzFiJQsYH9LvdPYbeiDgKCrZ/IdZmqbHQg3/SEoC0YppgsIGrpGk3xB9U3kz7YDeTWX0XXPLUf1BskbOzgWIqDBFWcLqRT+2xjL2Ol9GyXLlzxAbPUCcrsJSIUIQ946DTk="},{"s":"MJpZRGoBw/GBajhTzZ6nqg==","i":"hKyJfP38AXxlbiMl","c":"ChgRu5X0bCaQ6/eSsZ06UVoYs+J92dDZ3DiA0TiOUU/j0FZWQhmJ2Xg+GieOgzXDB42uug9RURrHyPUYEV2oVC5lZYxgMa2zRD4PJV5cVFQJxnlp4uk+M2iBzoqWhFc1XUv50ihHXDyVQZUSYqRa7RXOhrOD0JSzQ6OZqYfM8JSfzpPBL+3KYUs0otT8Xk+I8Ak="},{"s":"sgJMfplpXKZNLcW4nHiZbQ==","i":"G0pykRuwtXi+NHto","c":"32FEyNq2im9yGkto0Cm0C9C/mbOfNejjCSXezOnfeRkPjjiRfYPDdAZegwtyfnGNjM0OLuD4vKtSeR7GYNjS5ELVvS2/KSLkeVMrWe7BaFeYUpkRQEumcTOKSXFH8nkNeeQ/qg4ri3oksMKebbu8rOsGppkWyd1w5MTNP4PwVPqC4+Ja93bid4ZHnbEl/zAWvis="},{"s":"YtN/acuAXxjArumEojsEYg==","i":"ygxGHEVlcAOCVCd4","c":"qm8dKSZmJaoX0vZNU9HsiBa8IKakqVVyrvhTHXyhaGYy/J/eCjJFnw+DEjOjNhjHDmE8fYPup1QtYLLIvy3+dPcug4qDf8ZTWtCuTDEgovIkG/aHimcdJfMSKW+aDBA5BXtL5ugS0f2UilIYxCO9pf7Ri5OSCuo9jB1vLgLawW+Cc+OIDhYugOGfC5JzkGJ0i4c="},{"s":"NQl5i+mEEQoCD2EWQweMjQ==","i":"PdlIeaiViqmIFU0X","c":"lnrDvWHc+BatJPRcqKZNsiC/xD1mqNVQ/LsgQM70XYScvmBnwyjzk/IsoNru0Qh2n1Ip+iqyEWgi/jh2pRv3AdsCJhV9MS4GUQvdxQoht9DPlClZ26lltfZQfqVCcq2PUNK6BdEtoFnmrHwsOeac+7Fxa8z3K7xC8VYLVoMJ4lEjHD2W7U0KMSLnPkGKYfm9Pm4="},{"s":"bfLUtanX6W6BARk4jt6blg==","i":"OUvp5oFoXra9cfkS","c":"wWSXPmj/F871wjYN6g2hr9VnRqzR1dYYnoh+++MLPAActgEGHZL+544CyjYAqlo4gGxjWB3cqGUAUt6OtpceGUlxrEIn4zCFqz8dM2KiVQ5L6UwZNZpOAIm1q2h2acPI+GZbcKIHflDM34g46ihTOYmJ9jlR2Xd/42WlNgqbo0BKLYc6zyRVE9ErHWpUMWcv9LI="},{"s":"7AX3vvNryTyAvgB8bqJyIQ==","i":"oOhuig9d8Y6RItp6","c":"SozxuqnknoTGREehkNpv6c8OuiQ80jE7zI7OeASq1z7330PY756DrKHVAVLHp2VV8KzGnGQMVwinSj864RX/75aU04kvvkJ+OHWfcyCy69rlDUZAT/qIz0FR8ZdXKu7wKaqz8o2ylddbxWzvXAdPlOltc8aVf49OWW2w63ZFWSocpNVynpvZQ0RUpZpojflpat0="},{"s":"H6mWYDiLdt3ZCU5THHUtRQ==","i":"kyf1xwwI1LpPux++","c":"U8uoaZkpkwQtJcmpeDnvo6IPcGrS6aevQoEMiBZzcTkoug+Be6/OqhWFCMb6Mbpb0QevHJSpRho0qinz96iTH09y8gQ4AbcFXorGtRgPIiY46lNV0uL/f4wFxG0SzvZe/h32MW/x3zKRd1LiGLrPstN5lw0p4cC1VToeu6YzzAvbpBIS/ztLLSpcA4G8gKEQS10="},{"s":"Dax35j926iaZrbC8AiTSqQ==","i":"oppyBUB7/AwopaQp","c":"5D7+PUncsw/An+uq1oSoTOninwuG+AncTpLcUJTHuak+RZD/7wp8gHlZ/IWGt9CobRDAdHdM2vIQ5B6tQvK1tzSVu7019/BoP1k0w8hHbNHPpzgsd1h33oYYDeBnJAaN5eUlrlGELrLDZZup2QBDz77R4KbSkXzT3SRkjwePRtKVKj4iIA8lyj7uAneqA2xGiCg="},{"s":"DhzXYmq23qlxrRntTwqoUg==","i":"gPVvb7TCTYiALTkV","c":"QTpqXKfdkCXD6xtQ6WPoYez0DZoQXMiYy13pN4wKbTu8upOaDVxsCvK5JiyyXI5FHPbM28ZAOAYz/0H2LAar2ljK1cBqdq7IIsykvDmHL+vAQsOPZtmMmC+CYUmdQSlujGq35RqeUqJ6hog3SBCE7gkT9qJjPkidlwIICVvtyirURjVEjBv49T8WNS23kSKyKnw="},{"s":"JhXUPT1rQbDWdrt7dhHeyw==","i":"QTjmzPkj6o8knxAK","c":"Cub8FFgT17TD/9W4KrZQUEppB3UNK3hIk+AEAfEjfNdVX8VRqq6ejY/rH6k67a6GO2B2eqItBFT84wfhEJbPSR7jZh6cpLqhgPytkz3oF5jb+9eftcrCUdvOf5Ad2lTn8OzwsGTE2b30jpLK+OHivB2irPrxWEIfzoDVOdtR+7kwb9Y2nqF78VqdVln5qUrsLOc="},{"s":"rIMCyZ7/wlEsYZ0J0zXmnw==","i":"cN2AGSjYQBb6NoVB","c":"zagpJsethgaNJzi29wMD9LdPvajBrOIKcumTDcrSi4I041P+GCLgUeCs1FutU5nCuOtN4a2IMVn9PKgVdJCP/7W/+mtNSe9Xnbx5B6vySPWcmAGXRALNwLXobKJ0RCivsDKLSSUnHSGScL8WK8GxPKYAc7x1roqM6mhMAAiL6q9FJO0sIT/llGYLXrz+vRrDVXg="},{"s":"PfObdPGf+Gbw9BK65gGvew==","i":"z1togSn3qymxBdrA","c":"I63dETxVJcm41UJH0RaecfeqrwSi5yvBMEFzrv78NHvc9z645G9atfo7usU+gVbYvyeDXJR16FOBcF00aJeGJOM+X9Ozmg6Hkbx73JLM1RWc7XsZSozhV0CZFHHhRzz5VfnCkTGDIclkxSBkomqy8fFWi9RWDQoedSuxuz9JfExjZ0xo3y0jDwK/db9egHsl+aU="},{"s":"t72funINRg5BdHw/kZ/Qxw==","i":"cRg1JCPJAjdqHkd3","c":"gtHkKdXGsqQi27PjaEmWmBgroRZ4xezr0S+Nc6qFXDCiR2Wi1QqKmHDNcdd5Oeu3YJNnBPpdf5wDKMl1Doropp0tobphC9/lX43Spw8/urmZ5DyRzPu4ThM4E6R22q868aeCS63kYfcgxyKx8gunA14mi+gvjqv1gy0ZAWMZH9EEmP6BMgYbe4ei+beSW1rIxiY="},{"s":"HUmB2yBdjefsfaIIF2hjog==","i":"zczQ8r6kMVwLQf/z","c":"MFO/aEO8Ke6/ebyr0PfVLzw0a3OqZCKxYf1xQNt28HSh2soKD0Rmm+PDtpkGT4nYRy51+IjgE1FTYTPesVoEOW3kUOi/xkW5q2zFlS1j9tBl1cDl6uzhH/Rg2N13AOg1IVDiYUGBQtuyrJezrAbYjJA8M+X8QrMMm3rMDm4IS0EUBqIt5SWhatlYM/U1AsX0Ya4="},{"s":"Ov/yaURWIPRnRfi+h32brQ==","i":"iKrt+Yx5Ee3Tu93P","c":"IAo31PDTgC/pkpT3+WDKDuP7bvl3geRwALgK2d0Uv5PmoYr+pq41p2kXPHe0q0+HZdKtPKJf6UJ9M7XSfGdwJU2fIYDaLdmwbvTdMRd4WraAg/vwXcF1yBKgcD6v6GFj+EX+TE2Mv9MQTbGVASNbTzM6m7Tn593ed8ZFEYJR/+FXIm/IUbvIex2zvKqBZxPihno="},{"s":"gPPaQmSYKk/WXFlwt2EXHQ==","i":"AyLkvrP9uDsB39nP","c":"bX99npLAVln2n/FdOXu/9YNiM03LaTfO8lz8s6VUX+rMWgx9g1U7hahMs7DTWa8ufTmhKcRcxcxUEurl9gRKDV3ksl20TOjjqIVZXvWdJ5Cf9qu/DNi3U5aINFAO5pNJyQqRtqAyOc+ktfWfIrIxyxv9SFqfDLz1unz/WVSNoDmLbKbDc0dFKy9NAlEO0FPxw28="}]};
+(() => {
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const form = document.getElementById("pedir"), input = document.getElementById("codigo");
+  const msg = document.getElementById("msg"), boton = document.getElementById("boton");
+
+  async function abrir(codigo) {
+    if (!crypto.subtle) throw new Error("Your browser can't check the code. Try an up-to-date Chrome, Edge or Firefox.");
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo), "PBKDF2", false, ["deriveKey"]);
+    for (const x of BETA.cifrados) {
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: b64(x.s), iterations: BETA.iter, hash: "SHA-256" },
+        base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      try {
+        const url = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(x.i) }, key, b64(x.c)));
+        if (url.startsWith("https://")) return url;
+      } catch { /* no es este */ }
+    }
+    return null;
+  }
+
+  input.addEventListener("input", () => { msg.textContent = ""; msg.className = "msg"; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const codigo = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BETA(\w{4})(\w{4})$/, "BETA-$1-$2");
+    if (!/^BETA-\w{4}-\w{4}$/.test(codigo)) { msg.textContent = "Codes look like BETA-XXXX-XXXX."; msg.className = "msg mal"; return; }
+    boton.disabled = true; boton.textContent = "Checking…"; msg.textContent = "";
+    try {
+      const url = await abrir(codigo);
+      if (!url) { msg.textContent = "That code isn't valid. Check it's typed correctly or ask for one on Discord."; msg.className = "msg mal"; return; }
+      document.getElementById("enlace").href = url;
+      form.hidden = true;
+      document.getElementById("descarga").hidden = false;
+    } catch (err) {
+      msg.textContent = err.message; msg.className = "msg mal";
+    } finally {
+      boton.disabled = false; boton.textContent = "Unlock";
+    }
+  });
+})();
+</script>
+<script src="/suave.js" defer></script>
+</body>
+</html>

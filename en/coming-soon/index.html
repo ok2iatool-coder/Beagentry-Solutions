@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming soon · Beagentry Marketing System</title>
+<meta name="description" content="Beagentry Marketing System for Windows is almost here. Join the Discord and we'll let you know the day it launches.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://beagentry.com/en/coming-soon/">
+<link rel="alternate" hreflang="es" href="https://beagentry.com/proximamente/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/coming-soon/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/proximamente/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beagentry">
+<meta property="og:title" content="Coming soon · Beagentry Marketing System">
+<meta property="og:description" content="The Windows app is almost here. Join the Discord and be one of the first to try it.">
+<meta property="og:url" content="https://beagentry.com/en/coming-soon/">
+<meta property="og:image" content="https://beagentry.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<!-- Página a la que llevan los botones «Descargar» de la portada mientras la app no
+     se publica. Cuando salga, cambia window.APP_URL en /index.html. Sin precios. -->
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<style>
+:root{
+  --papel:#FFFFFF;--papel-2:#F6F6F6;--tinta:#0A0A0A;--tinta-2:#4D4D4D;--gris:#8C8C8C;--linea:#EAEAEA;--linea-2:#D4D4D4;
+  --discord:#5865F2;--ease:cubic-bezier(.2,.7,.2,1);--salto:cubic-bezier(.16,1,.3,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{--papel:#0A0A0A;--papel-2:#121212;--tinta:#F5F5F5;--tinta-2:#B3B3B3;--gris:#767676;--linea:#1F1F1F;--linea-2:#333333}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+svg.logo{display:block;fill:currentColor}
+
+nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.marca svg{height:24px;width:auto}
+.marca small{padding-left:14px;border-left:1px solid var(--linea-2);line-height:1.6;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.volver{font-size:.94rem;color:var(--tinta-2);text-decoration:none;transition:color .2s}
+.volver:hover{color:var(--tinta)}
+@media(max-width:600px){.marca small{display:none}}
+
+main{flex:1;position:relative;display:grid;place-items:center;padding:60px 0 90px;overflow:hidden}
+.panal{position:absolute;inset:50% auto auto 50%;width:1100px;height:1100px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--tinta) 7%,transparent),transparent)}
+.caja{position:relative;text-align:center;max-width:680px;padding:0 5vw}
+.simb{width:64px;height:auto;margin:0 auto 34px;fill:currentColor;display:block}
+.mono{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
+.estado{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--linea-2);border-radius:999px;font-size:.82rem;color:var(--tinta-2)}
+.punto{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{margin:26px 0 22px;font-size:clamp(3rem,9vw,6.2rem);font-weight:650;letter-spacing:-.055em;line-height:.95}
+h1 .gr{color:var(--gris)}
+.sub{margin:0 auto;color:var(--tinta-2);font-size:1.12rem;max-width:560px}
+
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid transparent;transition:transform .25s var(--salto),box-shadow .25s,border-color .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.dc{background:var(--discord);color:#fff;box-shadow:0 14px 40px -14px rgba(88,101,242,.75)}
+.btn.dc:hover{transform:translateY(-2px);box-shadow:0 20px 50px -14px rgba(88,101,242,.9)}
+.btn.hueco{border-color:var(--linea-2)}
+.btn.hueco:hover{border-color:var(--tinta)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:38px}
+
+.beta{margin:40px auto 0;max-width:640px;padding:22px 24px;border:1px solid var(--tinta);border-radius:18px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center}
+.beta .et{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta)}
+.beta .et i{width:7px;height:7px;border-radius:50%;background:#f59e0b}
+.beta h2{margin:6px 0 4px;font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
+.beta p{margin:0;font-size:.9rem;color:var(--tinta-2)}
+.beta .bot{display:flex;flex-direction:column;gap:8px}
+.btn.lleno{background:var(--tinta);color:var(--papel)}
+.btn.lleno:hover{transform:translateY(-2px)}
+.btn.peq{padding:11px 18px;font-size:.9rem;justify-content:center}
+@media(max-width:640px){.beta{grid-template-columns:1fr}}
+.ventajas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:56px auto 0;max-width:640px;text-align:left}
+.ventajas div{padding:16px 18px;border:1px solid var(--linea);border-radius:14px;background:var(--papel-2)}
+.ventajas b{display:block;font-size:.92rem;font-weight:600}
+.ventajas span{font-size:.84rem;color:var(--gris);line-height:1.45}
+@media(max-width:640px){.ventajas{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--linea);padding:28px 0 40px;font-size:.86rem;color:var(--gris)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--tinta)}
+
+.ap{opacity:0;transform:translateY(18px);animation:aparece .9s var(--ease) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+@keyframes aparece{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.ap{animation:none;opacity:1;transform:none}.punto{animation:none}}
+.links{display:flex;align-items:center;gap:18px}
+.links a.idioma{text-decoration:none;display:inline-flex;align-items:center;font-size:.76rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea-2);border-radius:8px;color:var(--tinta-2)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--tinta-2)}
+@media(max-width:860px){.links a.idioma{display:inline-flex}}
+</style>
+</head>
+<body>
+
+<nav class="prin" aria-label="Main"><div class="wrap">
+  <a class="marca" href="/en/" aria-label="Beagentry Marketing System, home">
+    <svg class="logo" viewBox="0 0 1690 307" aria-hidden="true"><use href="/marca/sprite.svg#logo"/></svg>
+    <small>Marketing System</small>
+  </a>
+  <span class="links"><a class="idioma" href="/proximamente/" hreflang="es" lang="es" title="Versión en español">ES</a><a class="volver" href="/en/">← Back to home</a></span>
+</div></nav>
+
+<main>
+  <div class="panal" aria-hidden="true"></div>
+  <div class="caja">
+    <svg class="simb ap" viewBox="0 0 358 307" aria-hidden="true"><use href="/marca/sprite.svg#simbolo"/></svg>
+    <span class="estado ap d1"><span class="punto"></span> Beagentry Marketing System for Windows</span>
+    <h1 class="ap d1">Coming<span class="gr"> soon.</span></h1>
+    <p class="sub ap d2">We're putting the finishing touches on the app. Join our Discord server and we'll let you know the day it launches, so you can be one of the first to try it. macOS is coming later too.</p>
+    <div class="acciones ap d3">
+      <a class="btn dc" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg> Join the Discord</a>
+      <a class="btn hueco" href="/en/the-app/">See what the app looks like</a>
+    </div>
+    <section class="beta ap d4" aria-labelledby="beta-t">
+      <div>
+        <span class="et"><i></i> Private beta · limited spots</span>
+        <h2 id="beta-t">Want to try it before anyone else?</h2>
+        <p>Ask for access on Discord. If you're approved, we'll give you a code to download the beta.</p>
+      </div>
+      <div class="bot">
+        <a class="btn lleno peq" href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">I want to be a beta tester</a>
+        <a class="btn hueco peq" href="/en/beta/">I already have a code</a>
+      </div>
+    </section>
+    <div class="ventajas ap d4">
+      <div><b>Day-one heads-up</b><span>We'll message you as soon as it's ready to download.</span></div>
+      <div><b>Updates</b><span>Watch it take shape before anyone else.</span></div>
+      <div><b>Your input counts</b><span>Tell us what your business needs.</span></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="anio">2026</span> Beagentry · Marketing System</span>
+  <nav aria-label="Legal"><a href="/en/legal/#privacy">Privacy</a><a href="/en/legal/#cookies">Cookies</a><a href="/en/legal/#terms">Terms</a><a href="https://discord.gg/UtnUYCBJ9S" target="_blank" rel="noopener">Discord</a><a href="https://www.instagram.com/beagentry0/" target="_blank" rel="noopener">@beagentry0</a></nav>
+</div></footer>
+<script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+<script src="/suave.js" defer></script>
+</body>
+</html>

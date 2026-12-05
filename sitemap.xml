@@ -1,32 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://beagentry.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/"/>
     <lastmod>2026-09-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>  <url>
     <loc>https://beagentry.com/que-hace/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/que-hace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/what-it-does/"/>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://beagentry.com/para-quien/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/para-quien/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/who-its-for/"/>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://beagentry.com/la-app/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/la-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/the-app/"/>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://beagentry.com/como-funciona/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/como-funciona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/how-it-works/"/>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://beagentry.com/preguntas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/preguntas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/faq/"/>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
@@ -58,8 +70,59 @@
   </url>
   <url>
     <loc>https://beagentry.com/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/legal/"/>
     <lastmod>2026-09-15</lastmod>
     <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/what-it-does/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/que-hace/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/what-it-does/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/who-its-for/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/para-quien/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/who-its-for/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/the-app/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/la-app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/the-app/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/como-funciona/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/how-it-works/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/preguntas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/faq/"/>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://beagentry.com/en/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beagentry.com/legal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://beagentry.com/en/legal/"/>
+    <lastmod>2026-12-05</lastmod>
     <priority>0.3</priority>
   </url>
 </urlset>

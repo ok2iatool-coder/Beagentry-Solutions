@@ -65,13 +65,20 @@ footer .wrap{width:min(1180px,92vw);display:flex;justify-content:space-between;g
 footer a{text-decoration:none}
 footer a{color:var(--suave);transition:color .2s}
 footer a:hover{color:var(--tinta)}
+.links{display:flex;align-items:center;gap:18px}
+.links a.idioma{text-decoration:none;display:inline-flex;align-items:center;font-size:.76rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea);border-radius:8px;color:var(--suave)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--suave)}
+@media(max-width:860px){.links a.idioma{display:inline-flex}}
 </style>
+<link rel="alternate" hreflang="es" href="https://beagentry.com/legal/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/legal/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/legal/">
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="logo" href="/"><img src="/logo.png" alt="Beagentry"><span>Beagentry</span></a>
-  <a class="volver" href="/">← Volver a la web</a>
+  <span class="links"><a class="idioma" href="/en/legal/" hreflang="en" lang="en" title="English version">EN</a><a class="volver" href="/">← Volver a la web</a></span>
 </div></nav>
 
 <header><div class="wrap">
