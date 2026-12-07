@@ -482,7 +482,14 @@ footer a:hover{color:var(--tinta)}
   const ventana = escena.querySelector(".ventana");
   const medir = () => {
     escena.style.transform = "";
+    // Medir siempre con la ventana en su postura final, aunque la animación de
+    // entrada siga en marcha (si no, se queda arriba a la izquierda: pasaba
+    // cuando la pestaña cargaba en segundo plano y no llegaba animationend).
+    const anims = ventana.getAnimations().filter((a) => a.effect && a.effect.target === ventana);
+    const tiempos = anims.map((a) => a.currentTime);
+    anims.forEach((a) => { a.currentTime = a.effect.getComputedTiming().endTime; });
     const h = heroEl.getBoundingClientRect(), e = escena.getBoundingClientRect(), v = ventana.getBoundingClientRect();
+    anims.forEach((a, i) => { a.currentTime = tiempos[i]; });
     const altoUtil = h.height - 120; // deja sitio abajo para «Desliza»
     const s = Math.max(0.85, Math.min(1.3, (h.width * 0.84) / v.width, (altoUtil * 0.92) / v.height));
     const ec = { x: e.left + e.width / 2, y: e.top + e.height / 2 }, vc = { x: v.left + v.width / 2, y: v.top + v.height / 2 };
@@ -517,6 +524,8 @@ footer a:hover{color:var(--tinta)}
   ventana.addEventListener("animationend", preparar); // medir con la ventana ya colocada
   addEventListener("scroll", pinta, { passive: true });
   addEventListener("resize", preparar);
+  addEventListener("load", preparar); // fuentes e imágenes ya puestas
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) preparar(); });
 })();
 </script>
 <script src="/suave.js" defer></script>
