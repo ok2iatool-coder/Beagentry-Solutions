@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#0A0A0A">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://beagentry.com/">
+<link rel="alternate" hreflang="es" href="https://beagentry.com/">
+<link rel="alternate" hreflang="en" href="https://beagentry.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://beagentry.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beagentry">
 <meta property="og:title" content="Beagentry · Estudio de software">
@@ -74,6 +77,9 @@ nav.prin .wrap{display:flex;align-items:center;justify-content:space-between;hei
 .links a:not(.btn){color:var(--tinta-2);transition:color .2s}
 .links a:not(.btn):hover{color:var(--tinta)}
 @media(max-width:760px){.links a:not(.btn){display:none}}
+.links a.idioma{display:inline-flex;align-items:center;font-size:.72rem;font-weight:650;letter-spacing:.08em;padding:5px 9px;border:1px solid var(--linea-2);border-radius:8px;color:var(--tinta-2)}
+.links a.idioma:hover{color:var(--tinta);border-color:var(--tinta-2)}
+@media(max-width:760px){.links a.idioma{display:inline-flex}}
 
 /* Portada: la ventana manda. Texto mínimo. */
 .hero{position:relative;padding:150px 0 0;text-align:center;overflow:hidden}
@@ -212,6 +218,7 @@ footer a:hover{color:var(--tinta)}
   <div class="links">
     <a href="#trabajo">Trabajo</a>
     <a href="#servicios">Servicios</a>
+    <a class="idioma" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
     <a class="btn lleno peq" href="#contacto">Hablemos</a>
   </div>
 </div></nav>
